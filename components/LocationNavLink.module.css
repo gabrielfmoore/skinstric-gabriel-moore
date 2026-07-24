@@ -1,0 +1,52 @@
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 61px;
+  height: 17px;
+  color: var(--black-muted);
+  transition: color 200ms ease;
+}
+
+.link:hover {
+  color: var(--black);
+}
+
+.bracket {
+  position: absolute;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 200ms ease;
+}
+
+.bracketLeft {
+  left: 0;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  border-radius: 3px 0 0 3px;
+}
+
+.bracketRight {
+  right: 0;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-radius: 0 3px 3px 0;
+}
+
+.link:hover .bracketLeft {
+  transform: translateX(4px);
+}
+
+.link:hover .bracketRight {
+  transform: translateX(-4px);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}

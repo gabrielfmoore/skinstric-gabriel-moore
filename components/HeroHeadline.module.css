@@ -1,0 +1,56 @@
+.headline {
+  margin: 0;
+  pointer-events: none;
+}
+
+.word {
+  --line-height: 120px;
+  position: fixed;
+  left: 50%;
+  z-index: 1;
+  display: block;
+  font-family: var(--font-roobert);
+  font-weight: 300;
+  font-size: 128px;
+  line-height: var(--line-height);
+  letter-spacing: -0.07em;
+  color: var(--black);
+  white-space: nowrap;
+  transition:
+    left 600ms ease,
+    right 600ms ease,
+    translate 600ms ease;
+}
+
+.line1 {
+  top: calc(50% - var(--line-height));
+}
+
+.line2 {
+  top: 50%;
+}
+
+.centered {
+  right: auto;
+  translate: -50% 0;
+}
+
+.atLeft {
+  left: 32px;
+  right: auto;
+  translate: 0 0;
+  transition:
+    left 600ms ease,
+    right 600ms ease,
+    translate 600ms ease;
+}
+
+.atRight {
+  left: calc(100vw - 32px);
+  right: auto;
+  translate: -100% 0;
+  transition:
+    left 600ms ease,
+    right 600ms ease,
+    translate 600ms ease;
+}

@@ -1,0 +1,107 @@
+.sideCta {
+  --chevron-size: 376px;
+  position: fixed;
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  translate: 0 -50%;
+  transition: translate 600ms ease-out;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.offScreen.left {
+  translate: -200% -50%;
+  transition: translate 150ms linear;
+}
+
+.offScreen.right {
+  translate: 200% -50%;
+  transition: translate 150ms linear;
+}
+
+.right {
+  right: 0;
+  flex-direction: row;
+  justify-content: flex-end;
+  padding-right: 32px;
+}
+
+.left {
+  left: 0;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  padding-left: 32px;
+}
+
+.chevronField {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--chevron-size) / 2);
+  height: var(--chevron-size);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.right .chevronField {
+  right: 0;
+}
+
+.left .chevronField {
+  left: 0;
+}
+
+.chevronLayer {
+  position: absolute;
+  top: 50%;
+  width: var(--chevron-size);
+  height: var(--chevron-size);
+  transform-origin: 50% 50%;
+  transform: rotate(45deg) scale(1);
+}
+
+.chevronMiddle {
+  opacity: 0.6;
+  transition: transform 150ms linear 150ms;
+}
+
+.chevronOuter {
+  opacity: 0.3;
+  transition: transform 300ms linear;
+}
+
+.right .chevronLayer {
+  right: 0;
+  translate: 50% -50%;
+}
+
+.left .chevronLayer {
+  left: 0;
+  translate: -50% -50%;
+}
+
+.sideCta:hover .chevronMiddle,
+.sideCta:focus-visible .chevronMiddle {
+  transform: rotate(45deg) scale(1.1);
+  transition: transform 150ms linear;
+}
+
+.sideCta:hover .chevronOuter,
+.sideCta:focus-visible .chevronOuter {
+  transform: rotate(45deg) scale(1.2);
+  transition: transform 300ms linear;
+}
+
+.chevronSquare {
+  width: 100%;
+  height: 100%;
+}
+
+.cta {
+  position: relative;
+  z-index: 1;
+}
