@@ -30,7 +30,7 @@ export const SideHoverCTA = ({
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
     >
-      <div className={styles.chevronField} aria-hidden="true">
+      <div className={styles.chevronField} data-entrance={`chevron-${side}`} aria-hidden="true">
         <div className={`${styles.chevronLayer} ${styles.chevronOuter}`}>
           <DashedSquare className={styles.chevronSquare} />
         </div>
@@ -42,7 +42,9 @@ export const SideHoverCTA = ({
         </div>
       </div>
 
-      <IconButton direction={side} label={label} className={styles.cta} />
+      <span data-entrance={`cta-${side}`} className={styles.cta}>
+        <IconButton direction={side} label={label} />
+      </span>
     </Link>
   );
 };

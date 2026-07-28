@@ -1,0 +1,21 @@
+.split {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.half {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  pointer-events: none;
+}
+
+.half > * {
+  pointer-events: auto;
+}

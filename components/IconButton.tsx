@@ -7,6 +7,7 @@ interface IconButtonProps {
   href?: string;
   onClick?: () => void;
   className?: string;
+  entranceKey?: string;
 }
 
 export const IconButton = ({
@@ -15,6 +16,7 @@ export const IconButton = ({
   href,
   onClick,
   className = "",
+  entranceKey,
 }: IconButtonProps) => {
   const classNames = `${styles.iconButton} ${styles[direction]} ${className}`.trim();
 
@@ -31,7 +33,7 @@ export const IconButton = ({
 
   if (href) {
     return (
-      <Link href={href} className={classNames}>
+      <Link href={href} className={classNames} data-entrance={entranceKey}>
         {content}
       </Link>
     );
@@ -39,11 +41,15 @@ export const IconButton = ({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={classNames}>
+      <button type="button" onClick={onClick} className={classNames} data-entrance={entranceKey}>
         {content}
       </button>
     );
   }
 
-  return <span className={classNames}>{content}</span>;
+  return (
+    <span className={classNames} data-entrance={entranceKey}>
+      {content}
+    </span>
+  );
 };

@@ -21,7 +21,9 @@ export const HeroHeadline = ({ hoveredSide }: HeroHeadlineProps) => {
           key={word}
           className={`${styles.word} ${styles[`line${index + 1}`]} ${positionClass}`}
         >
-          {word}
+          <span data-entrance={`headline-line${index + 1}`} className={styles.entrance}>
+            {word}
+          </span>
         </span>
       ))}
     </h1>

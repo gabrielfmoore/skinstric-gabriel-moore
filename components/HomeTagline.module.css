@@ -1,0 +1,22 @@
+.tagline {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  z-index: 5;
+  max-width: 320px;
+  margin: 0;
+  font-family: var(--font-roobert);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+@media (width < 768px) {
+  .tagline {
+    right: 32px;
+    max-width: none;
+  }
+}

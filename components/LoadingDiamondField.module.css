@@ -1,0 +1,72 @@
+.field {
+  --square-size: 376px;
+  --max-scale: 1.2;
+  --bbox: calc(var(--square-size) * var(--max-scale) * 1.414213562);
+  --step-duration: 2s;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  color: var(--black);
+}
+
+.stage {
+  position: relative;
+  width: var(--bbox);
+  height: var(--bbox);
+}
+
+.stack {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--square-size);
+  height: var(--square-size);
+  translate: -50% -50%;
+  transform: rotate(45deg) scale(var(--scale, 1));
+}
+
+.square {
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: var(--background);
+  animation: shrinkHeight var(--step-duration) linear forwards;
+}
+
+.coverRight {
+  right: 0;
+  bottom: 0;
+  transform-origin: bottom center;
+  animation-delay: 0s;
+}
+
+.coverLeft {
+  left: 0;
+  top: 0;
+  transform-origin: top center;
+  animation-delay: var(--step-duration);
+}
+
+@keyframes shrinkHeight {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0);
+  }
+}

@@ -1,0 +1,149 @@
+/* Home page entrance animations — triggered via body[data-home-ready] */
+
+@keyframes logoRevealFromCenter {
+  from {
+    clip-path: inset(0 50% 0 50%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes headlineFadeUp {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes chevronFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ctaFadeFromCenterLeft {
+  from {
+    opacity: 0;
+    translate: 30px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ctaFadeFromCenterRight {
+  from {
+    opacity: 0;
+    translate: -30px 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+body[data-home-loading] [data-entrance="logo"] {
+  clip-path: inset(0 50% 0 50%);
+}
+
+[data-entrance="headline-line1"],
+[data-entrance="headline-line2"],
+[data-entrance="chevron-left"],
+[data-entrance="chevron-right"],
+[data-entrance="cta-left"],
+[data-entrance="cta-right"] {
+  opacity: 0;
+}
+
+body[data-home-loading] [data-entrance="nav-intro"],
+body[data-home-loading] [data-entrance="nav-enter-code"] {
+  opacity: 0;
+}
+
+[data-entrance="cta-left"] {
+  translate: 30px 0;
+}
+
+[data-entrance="cta-right"] {
+  translate: -30px 0;
+}
+
+body[data-home-ready]:not([data-home-return]) [data-entrance="logo"] {
+  display: inline-block;
+  animation: logoRevealFromCenter 600ms ease both;
+}
+
+body[data-home-ready] [data-entrance="headline-line1"] {
+  animation: headlineFadeUp 700ms ease 100ms both;
+}
+
+body[data-home-ready] [data-entrance="headline-line2"] {
+  animation: headlineFadeUp 700ms ease 200ms both;
+}
+
+body[data-home-ready] [data-entrance="chevron-left"],
+body[data-home-ready] [data-entrance="chevron-right"] {
+  animation: chevronFadeIn 700ms ease 150ms both;
+}
+
+body[data-home-ready] [data-entrance="cta-left"] {
+  animation: ctaFadeFromCenterLeft 700ms ease 150ms both;
+}
+
+body[data-home-ready] [data-entrance="cta-right"] {
+  animation: ctaFadeFromCenterRight 700ms ease 150ms both;
+}
+
+body[data-home-ready]:not([data-home-return]) [data-entrance="nav-intro"],
+body[data-home-ready]:not([data-home-return]) [data-entrance="nav-enter-code"] {
+  animation: chevronFadeIn 700ms ease 200ms both;
+}
+
+body[data-home-return] [data-entrance="logo"] {
+  clip-path: none;
+}
+
+body[data-home-return] [data-entrance="nav-intro"],
+body[data-home-return] [data-entrance="nav-enter-code"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-home-ready] [data-entrance] {
+    animation: none;
+    opacity: 1;
+    clip-path: none;
+    translate: unset;
+  }
+
+  body[data-home-ready] [data-entrance="headline-line1"],
+  body[data-home-ready] [data-entrance="headline-line2"] {
+    translate: 0 0;
+  }
+
+  body[data-home-ready] [data-entrance="cta-left"],
+  body[data-home-ready] [data-entrance="cta-right"] {
+    translate: 0 0;
+  }
+
+  body[data-home-ready] [data-entrance="nav-intro"],
+  body[data-home-ready] [data-entrance="nav-enter-code"],
+  body[data-home-return] [data-entrance="nav-intro"],
+  body[data-home-return] [data-entrance="nav-enter-code"] {
+    opacity: 1;
+  }
+}

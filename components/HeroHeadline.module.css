@@ -54,3 +54,7 @@
     right 600ms ease,
     translate 600ms ease;
 }
+
+.entrance {
+  display: block;
+}

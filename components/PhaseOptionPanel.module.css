@@ -1,0 +1,213 @@
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.center {
+  --phase-annotation-line-length: calc(var(--phase-diamond-size) / 2);
+
+  position: relative;
+  width: calc(var(--phase-diamond-size) * 1.2);
+  height: calc(var(--phase-diamond-size) * 1.2);
+  flex-shrink: 0;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+}
+
+.diamondField {
+  z-index: 0;
+}
+
+.iconWrap {
+  --phase-icon-frame-size: 112px;
+  --phase-icon-backdrop-size: 100px;
+  --phase-icon-shutter-size: 90px;
+  --phase-icon-gallery-border: 1px;
+  --phase-icon-gallery-size: calc(var(--phase-icon-backdrop-size) - 2 * var(--phase-icon-gallery-border));
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--phase-icon-frame-size);
+  height: var(--phase-icon-frame-size);
+  translate: -50% -50%;
+}
+
+.iconFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--phase-icon-frame-size);
+  height: var(--phase-icon-frame-size);
+  padding: 4px;
+  border: 1px solid var(--black);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--background);
+}
+
+.iconBackdrop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--phase-icon-backdrop-size);
+  height: var(--phase-icon-backdrop-size);
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.iconBackdropGallery {
+  background: var(--background);
+  border: var(--phase-icon-gallery-border) solid var(--black);
+  box-sizing: border-box;
+}
+
+.iconImage {
+  z-index: 1;
+  object-fit: contain;
+}
+
+.iconImageShutter {
+  position: relative;
+  width: var(--phase-icon-shutter-size);
+  height: var(--phase-icon-shutter-size);
+}
+
+.iconImageGallery {
+  width: var(--phase-icon-gallery-size);
+  height: var(--phase-icon-gallery-size);
+  object-fit: contain;
+}
+
+.annotation {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.annotationBelow {
+  z-index: 0;
+}
+
+.annotationArm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.annotationArmUpRight {
+  transform: rotate(-45deg);
+}
+
+.annotationArmDownLeft {
+  transform: rotate(135deg);
+}
+
+.annotationLine {
+  width: var(--phase-annotation-line-length);
+  height: 1px;
+  background: var(--black);
+}
+
+.annotationLabel {
+  position: absolute;
+  top: 50%;
+  left: var(--phase-annotation-line-length);
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+  transform-origin: 0 0;
+}
+
+.annotationLabelUpRight {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.annotationLabelDownLeft {
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+.annotationDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--black);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--background);
+  transform: translate(-2.5px, -2px);
+}
+
+.annotationDotGallery {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--black);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--background);
+  transform: translate(-2px, -1px);
+}
+
+.annotationText {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  margin: 0;
+  transform: translateY(-50%);
+  font-family: var(--font-roobert);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--black);
+  white-space: nowrap;
+}
+
+.annotationTextRight {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  margin: 0;
+  transform: translateY(-50%);
+  font-family: var(--font-roobert);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--black);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .center {
+    animation: none;
+    opacity: 1;
+  }
+}

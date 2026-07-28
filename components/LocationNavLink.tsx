@@ -17,6 +17,7 @@ export const LocationNavLink = ({ href, children }: LocationNavLinkProps) => {
   return (
     <Link
       href={href}
+      data-entrance="nav-intro"
       className={`${styles.link} ${navLabelClassName}`}
       aria-current={isActive ? "page" : undefined}
     >

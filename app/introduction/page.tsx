@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IntroductionField } from "@/components/IntroductionField";
 import { IntroDiamondField } from "@/components/IntroDiamondField";
@@ -14,6 +14,7 @@ import {
   saveName,
 } from "@/lib/introductionStorage";
 import { submitPhaseOne } from "@/lib/skinstricApi";
+import { INTRO_EXIT_MS } from "@/lib/introAnimation";
 import styles from "./page.module.css";
 
 type Step = "name" | "location";
@@ -36,48 +37,80 @@ const Introduction = () => {
   const [location, setLocation] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
+  const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
     setName(loadName());
     setLocation(loadLocation());
   }, []);
 
+  useLayoutEffect(() => {
+    document.body.setAttribute("data-intro-ready", "");
+
+    return () => {
+      document.body.removeAttribute("data-intro-ready");
+    };
+  }, []);
+
   const currentValue = step === "name" ? name : location;
   const isCurrentStepValid = isValidField(currentValue);
   const { hint, placeholder } = STEP_CONFIG[step];
 
+  const playExitThen = (action: () => void) => {
+    if (isExiting) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      action();
+      return;
+    }
+
+    setIsExiting(true);
+    window.setTimeout(() => {
+      action();
+      setIsExiting(false);
+    }, INTRO_EXIT_MS);
+  };
+
   const handleBack = () => {
-    if (isSubmitting) {
+    if (isSubmitting || isExiting) {
       return;
     }
 
     setSubmitError(null);
-    setSubmitSuccess(null);
 
     if (step === "name") {
-      clearIntroduction();
-      setName("");
-      setLocation("");
-      setStep("name");
-      router.push("/");
+      playExitThen(() => {
+        clearIntroduction();
+        setName("");
+        setLocation("");
+        setStep("name");
+        router.push("/");
+      });
       return;
     }
 
-    setStep("name");
+    playExitThen(() => setStep("name"));
   };
 
   const handleProceed = async () => {
+    if (isExiting) {
+      return;
+    }
+
     setSubmitError(null);
-    setSubmitSuccess(null);
 
     if (step === "name") {
       if (!isValidField(name)) {
         return;
       }
 
-      saveName(name);
-      setStep("location");
+      playExitThen(() => {
+        saveName(name);
+        setStep("location");
+      });
       return;
     }
 
@@ -89,47 +122,38 @@ const Introduction = () => {
     const trimmedLocation = location.trim();
 
     saveLocation(trimmedLocation);
-    setIsSubmitting(true);
 
-    try {
-      const result = await submitPhaseOne({
-        name: trimmedName,
-        location: trimmedLocation,
-      });
-      setSubmitSuccess(result.message);
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
+    void submitPhaseOne({
+      name: trimmedName,
+      location: trimmedLocation,
+    }).catch((error) => {
+      console.error(error);
+    });
+
+    playExitThen(() => router.push("/upload"));
   };
 
   return (
     <main className="relative flex min-h-full flex-1 flex-col">
-      <p className={styles.subheading}>To start analysis</p>
+      <p className={styles.subheading} data-entrance="intro-subheading">
+        To start analysis
+      </p>
       <IntroDiamondField />
 
       <IntroductionField
+        key={step}
         id={`introduction-${step}`}
         hint={hint}
         placeholder={placeholder}
         value={currentValue}
         onChange={step === "name" ? setName : setLocation}
+        animateEntrance
+        isExiting={isExiting}
       />
 
       {submitError ? (
         <p className={`${styles.feedback} ${styles.error}`} role="alert">
           {submitError}
-        </p>
-      ) : null}
-
-      {submitSuccess ? (
-        <p className={`${styles.feedback} ${styles.success}`} role="status">
-          {submitSuccess}
         </p>
       ) : null}
 

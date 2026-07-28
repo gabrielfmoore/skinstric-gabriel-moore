@@ -11,6 +11,11 @@
   color: var(--black);
 }
 
+.inline {
+  position: absolute;
+  inset: 0;
+}
+
 .stack {
   position: relative;
   width: calc(var(--square-size) * var(--max-scale));
