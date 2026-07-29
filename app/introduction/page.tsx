@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IntroductionField } from "@/components/IntroductionField";
-import { IntroDiamondField } from "@/components/IntroDiamondField";
+import { DiamondField } from "@/components/DiamondField";
 import { ProgressionButton } from "@/components/ProgressionButton";
 import {
   isValidField,
@@ -14,19 +14,18 @@ import {
   saveName,
 } from "@/lib/introductionStorage";
 import { submitPhaseOne } from "@/lib/skinstricApi";
-import { INTRO_EXIT_MS } from "@/lib/introAnimation";
-import styles from "./page.module.css";
+import { TIMINGS, checkReducedMotion } from "@/lib/animations";
 
 type Step = "name" | "location";
 
-const STEP_CONFIG = {
+const STEPS = {
   name: {
     hint: "Click to type",
     placeholder: "Introduce yourself",
   },
   location: {
     hint: "Where are you from?",
-    placeholder: "Where are you from?",
+    placeholder: "Your location",
   },
 } as const;
 
@@ -35,9 +34,10 @@ const Introduction = () => {
   const [step, setStep] = useState<Step>("name");
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isExiting, setIsExiting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [exiting, setExiting] = useState(false);
+  const [diamondsExiting, setDiamondsExiting] = useState(false);
 
   useEffect(() => {
     setName(loadName());
@@ -45,130 +45,117 @@ const Introduction = () => {
   }, []);
 
   useLayoutEffect(() => {
-    document.body.setAttribute("data-intro-ready", "");
-
+    document.body.dataset.intro = "ready";
     return () => {
-      document.body.removeAttribute("data-intro-ready");
+      delete document.body.dataset.intro;
     };
   }, []);
 
-  const currentValue = step === "name" ? name : location;
-  const isCurrentStepValid = isValidField(currentValue);
-  const { hint, placeholder } = STEP_CONFIG[step];
+  const value = step === "name" ? name : location;
+  const valid = isValidField(value);
+  const { hint, placeholder } = STEPS[step];
 
-  const playExitThen = (action: () => void) => {
-    if (isExiting) {
-      return;
-    }
+  const animateExit = (action: () => void, withDiamonds = false) => {
+    if (exiting) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {
+    if (checkReducedMotion()) {
       action();
       return;
     }
 
-    setIsExiting(true);
-    window.setTimeout(() => {
+    setExiting(true);
+
+    if (withDiamonds) {
+      setTimeout(() => {
+        requestAnimationFrame(() => setDiamondsExiting(true));
+      }, TIMINGS.intro.fieldExit);
+    }
+
+    const duration = withDiamonds ? TIMINGS.intro.homeExit : TIMINGS.intro.fieldExit;
+
+    setTimeout(() => {
       action();
-      setIsExiting(false);
-    }, INTRO_EXIT_MS);
+      if (!withDiamonds) {
+        setExiting(false);
+        setDiamondsExiting(false);
+      }
+    }, duration);
   };
 
   const handleBack = () => {
-    if (isSubmitting || isExiting) {
-      return;
-    }
+    if (submitting || exiting) return;
 
-    setSubmitError(null);
+    setError(null);
 
     if (step === "name") {
-      playExitThen(() => {
+      animateExit(() => {
         clearIntroduction();
         setName("");
         setLocation("");
         setStep("name");
         router.push("/");
-      });
+      }, true);
       return;
     }
 
-    playExitThen(() => setStep("name"));
+    animateExit(() => setStep("name"));
   };
 
-  const handleProceed = async () => {
-    if (isExiting) {
-      return;
-    }
+  const handleProceed = () => {
+    if (exiting) return;
 
-    setSubmitError(null);
+    setError(null);
 
     if (step === "name") {
-      if (!isValidField(name)) {
-        return;
-      }
+      if (!valid) return;
 
-      playExitThen(() => {
+      animateExit(() => {
         saveName(name);
         setStep("location");
       });
       return;
     }
 
-    if (!isValidField(location)) {
-      return;
-    }
+    if (!valid) return;
 
     const trimmedName = name.trim();
     const trimmedLocation = location.trim();
 
     saveLocation(trimmedLocation);
 
-    void submitPhaseOne({
+    submitPhaseOne({
       name: trimmedName,
       location: trimmedLocation,
-    }).catch((error) => {
-      console.error(error);
+    }).catch((err) => {
+      console.error(err);
     });
 
-    playExitThen(() => router.push("/upload"));
+    animateExit(() => router.push("/upload"));
   };
 
   return (
     <main className="relative flex min-h-full flex-1 flex-col">
-      <p className={styles.subheading} data-entrance="intro-subheading">
-        To start analysis
-      </p>
-      <IntroDiamondField />
+      <DiamondField exitRight={diamondsExiting} />
 
       <IntroductionField
         key={step}
         id={`introduction-${step}`}
         hint={hint}
         placeholder={placeholder}
-        value={currentValue}
+        value={value}
         onChange={step === "name" ? setName : setLocation}
         animateEntrance
-        isExiting={isExiting}
+        isExiting={exiting}
       />
 
-      {submitError ? (
-        <p className={`${styles.feedback} ${styles.error}`} role="alert">
-          {submitError}
+      {error && (
+        <p className="error-message" role="alert">
+          {error}
         </p>
-      ) : null}
+      )}
 
-      <ProgressionButton
-        direction="left"
-        label="Back"
-        onClick={handleBack}
-        hidden={isSubmitting}
-      />
-      <ProgressionButton
-        direction="right"
-        label="Proceed"
-        onClick={handleProceed}
-        hidden={!isCurrentStepValid || isSubmitting}
-      />
+      <ProgressionButton direction="left" label="Back" onClick={handleBack} hidden={submitting || exiting} />
+      <ProgressionButton direction="right" label="Proceed" onClick={handleProceed} hidden={!valid || submitting || exiting} />
     </main>
   );
 };

@@ -1,0 +1,26 @@
+/* Upload page camera flow — driven by body[data-upload] */
+
+body[data-upload="loading"] nav,
+body[data-upload="loading"] [data-entrance="intro-subheading"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-upload="camera"] nav {
+  background: transparent;
+  opacity: 1;
+  transition: opacity 400ms ease, background-color 400ms ease;
+}
+
+body[data-upload="camera"] [data-entrance="nav-enter-code"],
+body[data-upload="camera"] [data-entrance="intro-subheading"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-upload="loading"] nav,
+  body[data-upload="loading"] [data-entrance="intro-subheading"] {
+    transition: none;
+  }
+}

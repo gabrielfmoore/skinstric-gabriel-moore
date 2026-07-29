@@ -4,18 +4,158 @@
   z-index: 1;
   display: flex;
   align-items: center;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .half {
-  flex: 1;
+  position: relative;
+  flex: 0 0 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
   pointer-events: none;
+  transition: flex-basis 800ms ease;
 }
 
 .half > * {
   pointer-events: auto;
+}
+
+/* Shutter: left expands to 100%, gallery collapses off right */
+.expandCamera .halfCamera {
+  flex-basis: 100%;
+}
+
+.expandCamera .halfGallery {
+  flex-basis: 0%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    flex-basis 800ms ease,
+    opacity 200ms ease;
+}
+
+.loadingStatus {
+  position: absolute;
+  top: calc(50% + 72px);
+  left: 50%;
+  z-index: 2;
+  margin: 0;
+  translate: -50% 0;
+  font-family: var(--font-roobert);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--black);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.loadingStatusVisible {
+  opacity: 1;
+}
+
+/* Persists across loading → camera; translates + recolors instead of remounting */
+.tipsSlot {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  z-index: 18;
+  width: max-content;
+  max-width: calc(100vw - 64px);
+  translate: -50% 0;
+  pointer-events: none;
+  transition:
+    translate 500ms,
+    max-width 500ms linear;
+}
+
+/*
+  Loading: sit just under the diamond field.
+  Center ≈ 50vh + 32px (below 64px nav). Outer diamond radius ≈ 280 * √2/2 * 1.2 ≈ 237px.
+  Final resting top ≈ 100vh - 40px - ~56px. Delta shifts tips up under the field.
+*/
+.tipsSlotLoading {
+  translate: -50% calc(-50vh + 385px);
+}
+
+.tipsSlotCamera {
+  translate: -50% 0;
+  max-width: calc(100vw - 200px);
+}
+
+.preview {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: var(--black);
+}
+
+.previewVideo,
+.previewImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewVideo {
+  transform: scaleX(-1);
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.backLight {
+  color: var(--white);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.backLightVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hiddenUI {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .half,
+  .expandCamera .halfGallery,
+  .loadingStatus,
+  .tipsSlot,
+  .backLight,
+  .hiddenUI {
+    transition: none;
+  }
+
+  .expandCamera .halfCamera {
+    flex-basis: 100%;
+  }
+
+  .tipsSlotLoading {
+    translate: -50% 0;
+  }
 }

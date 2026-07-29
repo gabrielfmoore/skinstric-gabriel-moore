@@ -13,6 +13,11 @@
   color: var(--black);
 }
 
+:global(body[data-upload="camera"]) .link,
+:global(body[data-upload="camera"]) .link:hover {
+  color: #fcfcfc;
+}
+
 .bracket {
   position: absolute;
   top: 0;
@@ -49,4 +54,8 @@
 .label {
   position: relative;
   z-index: 1;
+}
+
+:global(body[data-upload="camera"]) .label {
+  opacity: 0;
 }

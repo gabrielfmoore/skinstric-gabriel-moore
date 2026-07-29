@@ -1,0 +1,168 @@
+# Skinstric Project Rules
+
+## Tech Stack
+- Next.js 16 App Router (check `node_modules/next/dist/docs/` before writing Next.js code)
+- TypeScript (strict mode)
+- Tailwind CSS v4 + CSS Modules for components
+- React 19 (arrow function components only)
+
+## Code Style
+
+### Naming
+- Concise over verbose: `valid` not `isCurrentStepValid`, `ready` not `isReady`
+- Skip `is/has/should` prefixes unless needed for clarity
+
+### TypeScript
+- Use `type` for simple shapes, `interface` for component props
+- No `as const` unless you need literal types
+- Style objects: `as any` for CSS custom properties
+- Export types when components export interfaces
+
+### Async/Promises
+- Fire-and-forget: just call it, no `void` prefix
+- Catch errors inline: `.catch(err => console.error(err))`
+
+## Architecture
+
+### Animations
+- All timing constants in `lib/animations.ts` (single source of truth)
+- Use `body[data-home="stage"]` and `body[data-intro="stage"]` for global state
+- Stages: `loading`, `ready`, `return`
+- Selectors: `[data-entrance="key"]` for entrance, `[data-exiting="key"]` for exit
+- Always include `@media (prefers-reduced-motion: reduce)` overrides
+
+### Component Organization
+- **Extract when**: Used 2+ times OR complex enough to test in isolation
+- **Keep inline when**: One-off layout, simple presentational logic
+- CSS Modules for component styles, global CSS for animations/themes
+- Co-locate: `Component.tsx` + `Component.module.css` together
+
+### State Management
+- Local state by default
+- Module-level for simple globals (`homeLoaded` in `lib/homeLoading.ts`)
+- localStorage for form persistence only
+- No context unless 3+ levels deep
+
+### File Structure
+```
+app/
+  layout.tsx              # Root layout only
+  page.tsx                # Route component
+  globals.css             # Tokens, fonts, resets
+  homeEntrance.css        # Global animations for home
+  introEntrance.css       # Global animations for intro
+  
+components/
+  Component.tsx           # Arrow function, named export
+  Component.module.css    # Scoped styles
+  
+lib/
+  animations.ts           # All timing constants + helpers
+  storage.ts              # Persistence utilities
+  
+hooks/
+  usePageAnimation.ts     # Shared hooks (if needed)
+```
+
+## Styling
+
+### Design Tokens
+```css
+--background: #ffffff
+--black: #1a1b1c
+--black-muted: rgb(26 27 28 / 60%)
+--white: #fcfcfc
+--font-roobert: "Roobert TRIAL", system-ui, sans-serif
+```
+
+### Font Weights
+- 300: Light
+- 400: Regular  
+- 600: SemiBold
+
+### Spatial Patterns
+- Nav height: 64px
+- Common padding: 32px (left/right), 8px (gaps)
+- Fixed positioning for overlays/animations
+- Z-index: nav=20, subheading=2, animations=1, background=0
+
+## Common Patterns
+
+### Page Animation Setup
+```tsx
+useLayoutEffect(() => {
+  document.body.dataset.intro = "ready";
+  return () => delete document.body.dataset.intro;
+}, []);
+```
+
+### Exit Animations
+```tsx
+const animateExit = (action: () => void, withDiamonds = false) => {
+  if (exiting) return;
+  if (checkReducedMotion()) {
+    action();
+    return;
+  }
+  
+  setExiting(true);
+  const duration = withDiamonds ? TIMINGS.intro.homeExit : TIMINGS.intro.fieldExit;
+  setTimeout(action, duration);
+};
+```
+
+### CSS Custom Properties
+```tsx
+// Inline styles with CSS vars
+const style = {
+  "--size": `${size}px`,
+  "--duration": duration,
+};
+
+return <div style={style as any} />;
+```
+
+## What NOT to Do
+
+### ❌ Avoid
+- `as const` on simple arrays/objects
+- `void` prefix on fire-and-forget calls
+- Over-abstraction (getter/setter for simple variables)
+- `useCallback` unless needed for perf
+- Comments that narrate code
+- Multiple `useLayoutEffect` for same concern
+- Importing styles across feature boundaries
+- Magic numbers (use `lib/animations.ts` for durations)
+- Creating components for one-time layouts
+
+## Project-Specific
+
+### Nav Component
+- Always rendered (in root layout)
+- Shows "To start analysis" subheading on `/introduction` and `/upload`
+- Uses route detection: `const pathname = usePathname()`
+
+### Diamond Fields
+- `LoadingDiamondField`: home page loader with shutter animation
+- `DiamondField`: rotating background diamonds on intro/upload, supports `exitRight` and `inline` props
+- Keep separate (they serve different purposes)
+
+### Form Flow
+1. Home (`/`) → 2. Introduction (`/introduction`) → 3. Upload (`/upload`)
+- Name/location saved to localStorage
+- Phase one submitted on proceed from location step
+- Exit animations coordinated with navigation
+
+## Testing Changes
+```bash
+npm run build  # Must pass before committing
+```
+
+## Questions to Ask
+Before adding complexity, ask:
+1. Is this used more than once?
+2. Does this need to be dynamic?
+3. Can this be simpler?
+4. Is there already a pattern for this?
+
+When in doubt: **simpler is better**.

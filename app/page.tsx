@@ -1,55 +1,47 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import { HeroHeadline } from "@/components/HeroHeadline";
 import { HomeTagline } from "@/components/HomeTagline";
 import { LoadingDiamondField } from "@/components/LoadingDiamondField";
 import { SideHoverCTA } from "@/components/SideHoverCTA";
-import { hasHomeLoaded, markHomeLoaded } from "@/lib/homeLoading";
+import { homeLoaded, markHomeLoaded } from "@/lib/homeLoading";
 
 const Home = () => {
-  const [isReady, setIsReady] = useState(false);
+  const [ready, setReady] = useState(false);
   const [hoveredSide, setHoveredSide] = useState<"left" | "right" | null>(null);
 
   useLayoutEffect(() => {
-    if (hasHomeLoaded()) {
-      setIsReady(true);
-      document.body.setAttribute("data-home-return", "");
-      return () => {
-        document.body.removeAttribute("data-home-ready");
-        document.body.removeAttribute("data-home-return");
-      };
+    const stage = homeLoaded ? "return" : "loading";
+    document.body.dataset.home = stage;
+
+    if (homeLoaded) {
+      setReady(true);
     }
 
-    document.body.setAttribute("data-home-loading", "");
-
     return () => {
-      document.body.removeAttribute("data-home-loading");
-      document.body.removeAttribute("data-home-ready");
+      delete document.body.dataset.home;
     };
   }, []);
 
   useLayoutEffect(() => {
-    if (!isReady) {
-      return;
+    if (ready) {
+      document.body.dataset.home = "ready";
     }
+  }, [ready]);
 
-    document.body.removeAttribute("data-home-loading");
-    document.body.setAttribute("data-home-ready", "");
-  }, [isReady]);
-
-  const handleLoadComplete = () => {
+  const handleLoadComplete = useCallback(() => {
     markHomeLoaded();
-    setIsReady(true);
-  };
+    setReady(true);
+  }, []);
 
-  const showLoader = !isReady && !hasHomeLoaded();
+  const showLoader = !ready && !homeLoaded;
 
   return (
     <>
-      {showLoader ? <LoadingDiamondField onComplete={handleLoadComplete} /> : null}
+      {showLoader && <LoadingDiamondField onComplete={handleLoadComplete} />}
 
-      <main className={isReady ? "relative flex flex-1 flex-col" : "hidden"} aria-hidden={!isReady}>
+      <main className={ready ? "relative flex flex-1 flex-col" : "hidden"} aria-hidden={!ready}>
         <HeroHeadline hoveredSide={hoveredSide} />
         <SideHoverCTA
           side="left"

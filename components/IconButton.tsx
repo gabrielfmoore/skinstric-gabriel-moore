@@ -8,6 +8,7 @@ interface IconButtonProps {
   onClick?: () => void;
   className?: string;
   entranceKey?: string;
+  hideLabel?: boolean;
 }
 
 export const IconButton = ({
@@ -17,12 +18,13 @@ export const IconButton = ({
   onClick,
   className = "",
   entranceKey,
+  hideLabel = false,
 }: IconButtonProps) => {
   const classNames = `${styles.iconButton} ${styles[direction]} ${className}`.trim();
 
   const content = (
     <>
-      <span className={styles.label}>{label}</span>
+      {!hideLabel && <span className={styles.label}>{label}</span>}
       <span className={styles.diamond} aria-hidden="true">
         <span className={styles.diamondIcon}>
           <span className={styles.play} />
@@ -33,7 +35,7 @@ export const IconButton = ({
 
   if (href) {
     return (
-      <Link href={href} className={classNames} data-entrance={entranceKey}>
+      <Link href={href} className={classNames} data-entrance={entranceKey} aria-label={hideLabel ? label : undefined}>
         {content}
       </Link>
     );
@@ -41,7 +43,13 @@ export const IconButton = ({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={classNames} data-entrance={entranceKey}>
+      <button
+        type="button"
+        onClick={onClick}
+        className={classNames}
+        data-entrance={entranceKey}
+        aria-label={hideLabel ? label : undefined}
+      >
         {content}
       </button>
     );

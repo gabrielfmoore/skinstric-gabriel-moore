@@ -56,7 +56,7 @@
   }
 }
 
-body[data-home-loading] [data-entrance="logo"] {
+body[data-home="loading"] [data-entrance="logo"] {
   clip-path: inset(0 50% 0 50%);
 }
 
@@ -69,8 +69,8 @@ body[data-home-loading] [data-entrance="logo"] {
   opacity: 0;
 }
 
-body[data-home-loading] [data-entrance="nav-intro"],
-body[data-home-loading] [data-entrance="nav-enter-code"] {
+body[data-home="loading"] [data-entrance="nav-intro"],
+body[data-home="loading"] [data-entrance="nav-enter-code"] {
   opacity: 0;
 }
 
@@ -82,68 +82,65 @@ body[data-home-loading] [data-entrance="nav-enter-code"] {
   translate: -30px 0;
 }
 
-body[data-home-ready]:not([data-home-return]) [data-entrance="logo"] {
+body[data-home="ready"]:not([data-home="return"]) [data-entrance="logo"] {
   display: inline-block;
   animation: logoRevealFromCenter 600ms ease both;
 }
 
-body[data-home-ready] [data-entrance="headline-line1"] {
+body[data-home="ready"] [data-entrance="headline-line1"],
+body[data-home="ready"] [data-entrance="headline-line2"] {
   animation: headlineFadeUp 700ms ease 100ms both;
 }
 
-body[data-home-ready] [data-entrance="headline-line2"] {
-  animation: headlineFadeUp 700ms ease 200ms both;
-}
-
-body[data-home-ready] [data-entrance="chevron-left"],
-body[data-home-ready] [data-entrance="chevron-right"] {
+body[data-home="ready"] [data-entrance="chevron-left"],
+body[data-home="ready"] [data-entrance="chevron-right"] {
   animation: chevronFadeIn 700ms ease 150ms both;
 }
 
-body[data-home-ready] [data-entrance="cta-left"] {
+body[data-home="ready"] [data-entrance="cta-left"] {
   animation: ctaFadeFromCenterLeft 700ms ease 150ms both;
 }
 
-body[data-home-ready] [data-entrance="cta-right"] {
+body[data-home="ready"] [data-entrance="cta-right"] {
   animation: ctaFadeFromCenterRight 700ms ease 150ms both;
 }
 
-body[data-home-ready]:not([data-home-return]) [data-entrance="nav-intro"],
-body[data-home-ready]:not([data-home-return]) [data-entrance="nav-enter-code"] {
+body[data-home="ready"]:not([data-home="return"]) [data-entrance="nav-intro"],
+body[data-home="ready"]:not([data-home="return"]) [data-entrance="nav-enter-code"] {
   animation: chevronFadeIn 700ms ease 200ms both;
 }
 
-body[data-home-return] [data-entrance="logo"] {
+body[data-home="return"] [data-entrance="logo"] {
   clip-path: none;
 }
 
-body[data-home-return] [data-entrance="nav-intro"],
-body[data-home-return] [data-entrance="nav-enter-code"] {
+body[data-home="return"] [data-entrance="nav-intro"],
+body[data-home="return"] [data-entrance="nav-enter-code"] {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-home-ready] [data-entrance] {
+  body[data-home="ready"] [data-entrance] {
     animation: none;
     opacity: 1;
     clip-path: none;
     translate: unset;
   }
 
-  body[data-home-ready] [data-entrance="headline-line1"],
-  body[data-home-ready] [data-entrance="headline-line2"] {
+  body[data-home="ready"] [data-entrance="headline-line1"],
+  body[data-home="ready"] [data-entrance="headline-line2"] {
     translate: 0 0;
   }
 
-  body[data-home-ready] [data-entrance="cta-left"],
-  body[data-home-ready] [data-entrance="cta-right"] {
+  body[data-home="ready"] [data-entrance="cta-left"],
+  body[data-home="ready"] [data-entrance="cta-right"] {
     translate: 0 0;
   }
 
-  body[data-home-ready] [data-entrance="nav-intro"],
-  body[data-home-ready] [data-entrance="nav-enter-code"],
-  body[data-home-return] [data-entrance="nav-intro"],
-  body[data-home-return] [data-entrance="nav-enter-code"] {
+  body[data-home="ready"] [data-entrance="nav-intro"],
+  body[data-home="ready"] [data-entrance="nav-enter-code"],
+  body[data-home="return"] [data-entrance="nav-intro"],
+  body[data-home="return"] [data-entrance="nav-enter-code"] {
     opacity: 1;
   }
 }

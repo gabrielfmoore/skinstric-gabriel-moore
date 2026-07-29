@@ -6,30 +6,61 @@
   letter-spacing: 0;
   text-transform: uppercase;
   color: var(--black-muted);
-  pointer-events: auto;
   cursor: text;
 }
 
-.field {
+.fieldSizer {
+  --field-font-size: 60px;
+  --field-line-height: 64px;
+  --field-letter-spacing: -0.07em;
+
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+  max-width: 90vw;
+  padding-bottom: 5px;
   font-family: var(--font-roobert);
   font-weight: 400;
-  font-size: 60px;
-  line-height: 64px;
-  letter-spacing: -0.07em;
+  font-size: var(--field-font-size);
+  line-height: var(--field-line-height);
+  letter-spacing: var(--field-letter-spacing);
+}
+
+.fieldSizer::after {
+  content: attr(data-value) " ";
+  display: block;
+  visibility: hidden;
+  white-space: pre;
+}
+
+.field {
+  position: absolute;
+  inset: 0 0 5px;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
   text-align: center;
   color: var(--black);
   background: transparent;
   border: 0;
   outline: none;
-  width: auto;
-  min-width: 0;
-  padding-bottom: 4px;
-  pointer-events: auto;
   cursor: text;
 }
 
 .field::placeholder {
   color: var(--black);
+}
+
+.underline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--black);
 }
 
 .inputGroup {
@@ -38,20 +69,6 @@
   align-items: center;
   max-width: 90vw;
   pointer-events: auto;
-}
-
-.fieldReveal {
-  display: inline-block;
-}
-
-.underline {
-  display: block;
-  width: 417px;
-  max-width: 90vw;
-  height: 1px;
-  margin-top: 0;
-  background: var(--black);
-  pointer-events: none;
 }
 
 .wrapper {
@@ -65,14 +82,10 @@
   pointer-events: none;
 }
 
-.exiting {
-  pointer-events: none;
-}
-
-.wrapper input {
+.inputGroup {
   pointer-events: auto;
 }
 
-.wrapper .inputGroup {
-  pointer-events: auto;
+.fieldReveal {
+  display: inline-block;
 }

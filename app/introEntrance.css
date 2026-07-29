@@ -31,36 +31,36 @@
   clip-path: inset(0 50% 0 50%);
 }
 
-body[data-intro-ready] [data-entrance="intro-subheading"] {
+body[data-intro="ready"] [data-entrance="intro-subheading"] {
   animation: introSubheadingFadeUp 1s ease both;
 }
 
-body[data-intro-ready] [data-entrance="intro-hint"] {
+body[data-intro="ready"] [data-entrance="intro-hint"] {
   display: inline-block;
   animation: logoRevealFromCenter 1s ease 100ms both;
 }
 
-body[data-intro-ready] [data-entrance="intro-field"] {
+body[data-intro="ready"] [data-entrance="intro-field"] {
   display: inline-block;
   animation: logoRevealFromCenter 1500ms ease 200ms both;
 }
 
-body[data-intro-ready] [data-exiting="intro-hint"] {
+body[data-intro="ready"] [data-exiting="intro-hint"] {
   display: inline-block;
   animation: logoHideToCenter 500ms ease 50ms both;
 }
 
-body[data-intro-ready] [data-exiting="intro-field"] {
+body[data-intro="ready"] [data-exiting="intro-field"] {
   display: inline-block;
   animation: logoHideToCenter 750ms ease 100ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-intro-ready] [data-entrance="intro-subheading"],
-  body[data-intro-ready] [data-entrance="intro-hint"],
-  body[data-intro-ready] [data-entrance="intro-field"],
-  body[data-intro-ready] [data-exiting="intro-hint"],
-  body[data-intro-ready] [data-exiting="intro-field"] {
+  body[data-intro="ready"] [data-entrance="intro-subheading"],
+  body[data-intro="ready"] [data-entrance="intro-hint"],
+  body[data-intro="ready"] [data-entrance="intro-field"],
+  body[data-intro="ready"] [data-exiting="intro-hint"],
+  body[data-intro="ready"] [data-exiting="intro-field"] {
     animation: none;
     opacity: 1;
     clip-path: none;

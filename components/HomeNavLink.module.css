@@ -1,0 +1,8 @@
+.link {
+  color: var(--black);
+  transition: color 200ms ease;
+}
+
+:global(body[data-upload="camera"]) .link {
+  color: var(--white);
+}

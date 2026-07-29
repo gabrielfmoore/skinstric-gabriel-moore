@@ -17,6 +17,11 @@
 
 .center {
   --phase-annotation-line-length: calc(var(--phase-diamond-size) / 2);
+  --phase-icon-frame-size: 112px;
+  --phase-icon-backdrop-size: 100px;
+  --phase-icon-shutter-size: 90px;
+  --phase-icon-gallery-border: 1px;
+  --phase-icon-gallery-size: calc(var(--phase-icon-backdrop-size) - 2 * var(--phase-icon-gallery-border));
 
   position: relative;
   width: calc(var(--phase-diamond-size) * 1.2);
@@ -31,12 +36,6 @@
 }
 
 .iconWrap {
-  --phase-icon-frame-size: 112px;
-  --phase-icon-backdrop-size: 100px;
-  --phase-icon-shutter-size: 90px;
-  --phase-icon-gallery-border: 1px;
-  --phase-icon-gallery-size: calc(var(--phase-icon-backdrop-size) - 2 * var(--phase-icon-gallery-border));
-
   position: absolute;
   top: 50%;
   left: 50%;
@@ -46,7 +45,26 @@
   justify-content: center;
   width: var(--phase-icon-frame-size);
   height: var(--phase-icon-frame-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: default;
   translate: -50% -50%;
+}
+
+button.iconWrap:not(:disabled) {
+  cursor: pointer;
+}
+
+button.iconWrap:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+button.iconWrap:disabled:hover .iconFrame,
+button.iconWrap:disabled:focus-visible .iconFrame {
+  transform: none;
 }
 
 .iconFrame {
@@ -60,6 +78,12 @@
   border-radius: 50%;
   box-sizing: border-box;
   background: var(--background);
+  transition: transform 200ms ease;
+}
+
+button.iconWrap:not(:disabled):hover .iconFrame,
+button.iconWrap:not(:disabled):focus-visible .iconFrame {
+  transform: scale(1.1);
 }
 
 .iconBackdrop {
@@ -73,7 +97,7 @@
   background: var(--black);
 }
 
-.iconBackdropGallery {
+.panel[data-icon="gallery"] .iconBackdrop {
   background: var(--background);
   border: var(--phase-icon-gallery-border) solid var(--black);
   box-sizing: border-box;
@@ -84,27 +108,29 @@
   object-fit: contain;
 }
 
-.iconImageShutter {
+.panel[data-icon="shutter"] .iconImage {
   position: relative;
   width: var(--phase-icon-shutter-size);
   height: var(--phase-icon-shutter-size);
 }
 
-.iconImageGallery {
+.panel[data-icon="gallery"] .iconImage {
   width: var(--phase-icon-gallery-size);
   height: var(--phase-icon-gallery-size);
-  object-fit: contain;
 }
 
 .annotation {
   position: absolute;
   top: 50%;
   left: 50%;
+  z-index: 0;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 200ms ease;
 }
 
-.annotationBelow {
-  z-index: 0;
+.annotationHidden {
+  opacity: 0;
 }
 
 .annotationArm {
@@ -114,11 +140,11 @@
   transform-origin: 0 0;
 }
 
-.annotationArmUpRight {
+.panel[data-icon="shutter"] .annotationArm {
   transform: rotate(-45deg);
 }
 
-.annotationArmDownLeft {
+.panel[data-icon="gallery"] .annotationArm {
   transform: rotate(135deg);
 }
 
@@ -138,11 +164,11 @@
   transform-origin: 0 0;
 }
 
-.annotationLabelUpRight {
+.panel[data-icon="shutter"] .annotationLabel {
   transform: translateY(-50%) rotate(45deg);
 }
 
-.annotationLabelDownLeft {
+.panel[data-icon="gallery"] .annotationLabel {
   transform: translateY(-50%) rotate(-135deg);
 }
 
@@ -156,19 +182,13 @@
   border-radius: 50%;
   box-sizing: border-box;
   background: var(--background);
+}
+
+.panel[data-icon="shutter"] .annotationDot {
   transform: translate(-2.5px, -2px);
 }
 
-.annotationDotGallery {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 4px;
-  border: 1px solid var(--black);
-  border-radius: 50%;
-  box-sizing: border-box;
-  background: var(--background);
+.panel[data-icon="gallery"] .annotationDot {
   transform: translate(-2px, -1px);
 }
 
@@ -188,26 +208,23 @@
   white-space: nowrap;
 }
 
-.annotationTextRight {
-  position: absolute;
-  top: 0;
+.panel[data-icon="gallery"] .annotationText {
   right: 8px;
-  margin: 0;
-  transform: translateY(-50%);
-  font-family: var(--font-roobert);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: 0;
+  left: auto;
   text-align: right;
-  text-transform: uppercase;
-  color: var(--black);
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .center {
     animation: none;
     opacity: 1;
+  }
+
+  .iconFrame {
+    transition: none;
+  }
+
+  .annotation {
+    transition: none;
   }
 }

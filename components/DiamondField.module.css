@@ -22,6 +22,27 @@
   height: calc(var(--square-size) * var(--max-scale));
 }
 
+@keyframes introDiamondsExitRight {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+.fieldExitRight {
+  animation: introDiamondsExitRight var(--intro-diamond-exit-ms, 800ms) ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fieldExitRight {
+    animation: none;
+    transform: none;
+  }
+}
+
 .layer {
   position: absolute;
   top: 50%;

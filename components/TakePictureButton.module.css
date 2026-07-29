@@ -1,0 +1,82 @@
+.button {
+  --take-picture-accent: #a0a4ab;
+  position: fixed;
+  top: 50%;
+  right: 32px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.button.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.label {
+  font-family: var(--font-roobert);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.outer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform 200ms ease;
+}
+
+.button:hover .outer,
+.button:focus-visible .outer {
+  transform: scale(1.1);
+}
+
+.ring {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  border: 2px solid var(--take-picture-accent);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: transparent;
+  pointer-events: none;
+}
+
+.icon {
+  position: relative;
+  z-index: 1;
+  width: 27px;
+  height: 22px;
+  fill: var(--take-picture-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .outer {
+    transition: none;
+  }
+}

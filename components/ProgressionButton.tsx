@@ -8,6 +8,8 @@ interface ProgressionButtonProps {
   onClick?: () => void;
   hidden?: boolean;
   animateEntrance?: boolean;
+  className?: string;
+  hideLabel?: boolean;
 }
 
 export const ProgressionButton = ({
@@ -17,6 +19,8 @@ export const ProgressionButton = ({
   onClick,
   hidden = false,
   animateEntrance = false,
+  className = "",
+  hideLabel = false,
 }: ProgressionButtonProps) => {
   return (
     <IconButton
@@ -24,8 +28,9 @@ export const ProgressionButton = ({
       label={label}
       href={href}
       onClick={onClick}
+      hideLabel={hideLabel}
       entranceKey={animateEntrance ? `progression-${direction}` : undefined}
-      className={`${styles.progression} ${styles[direction]} ${hidden ? styles.hidden : ""}`}
+      className={`${styles.progression} ${styles[direction]} ${hidden ? styles.hidden : ""} ${className}`.trim()}
     />
   );
 };
