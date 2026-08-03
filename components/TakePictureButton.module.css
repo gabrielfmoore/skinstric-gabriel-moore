@@ -1,5 +1,6 @@
 .button {
   --take-picture-accent: #a0a4ab;
+  --take-picture-face: #fcfcfc;
   position: fixed;
   top: 50%;
   right: 32px;
@@ -34,33 +35,41 @@
   white-space: nowrap;
 }
 
+/* 62px outer ring — transparent center so the photo shows through the gap */
 .outer {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 62px;
-  height: 62px;
+  width: 60px;
+  height: 60px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--white);
-  transition: transform 200ms ease;
+  border: 2px solid var(--take-picture-face);
+  box-sizing: border-box;
+  background: transparent;
+  box-shadow: 0 0 20px rgb(0 0 0 / 0%);
+  transform-origin: center;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
 }
 
 .button:hover .outer,
 .button:focus-visible .outer {
   transform: scale(1.1);
+  box-shadow: 0 0 10px rgb(0 0 0 / 10%);
 }
 
-.ring {
-  position: absolute;
-  width: 55px;
-  height: 55px;
-  border: 2px solid var(--take-picture-accent);
+.inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  box-sizing: border-box;
-  background: transparent;
-  pointer-events: none;
+  background: var(--take-picture-face);
+  flex-shrink: 0;
 }
 
 .icon {
@@ -69,6 +78,17 @@
   width: 27px;
   height: 22px;
   fill: var(--take-picture-accent);
+}
+
+.iconImg {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+}
+
+/* Raster gallery asset is light-on-dark; invert to match accent on white. */
+.iconImgInvert {
+  filter: invert(1);
 }
 
 @media (prefers-reduced-motion: reduce) {

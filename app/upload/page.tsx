@@ -2,16 +2,22 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { DiamondField } from "@/components/DiamondField";
 import { PhaseOptionPanel } from "@/components/PhaseOptionPanel";
 import { ProgressionButton } from "@/components/ProgressionButton";
 import { CameraPermissionDialog } from "@/components/CameraPermissionDialog";
 import { CameraTips } from "@/components/CameraTips";
 import { TakePictureButton } from "@/components/TakePictureButton";
 import { TIMINGS, checkReducedMotion } from "@/lib/animations";
+import { saveDemographics } from "@/lib/demographicsStorage";
+import { submitPhaseTwo } from "@/lib/skinstricApi";
 import styles from "./page.module.css";
 
-type Stage = "select" | "loading" | "camera";
+type Stage = "select" | "loading" | "camera" | "preparing";
 type Source = "camera" | "gallery";
+
+// Match shutter/gallery diamond field on the select screen.
+const PREPARE_DIAMOND_SIZE = 280;
 
 const Upload = () => {
   const router = useRouter();
@@ -30,6 +36,7 @@ const Upload = () => {
   const [loadingTextVisible, setLoadingTextVisible] = useState(false);
   const [previewReady, setPreviewReady] = useState(false);
   const [captured, setCaptured] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -189,7 +196,6 @@ const Upload = () => {
     setCaptured(url);
     setSource("gallery");
     sourceRef.current = "gallery";
-    // Preview only for now — gallery expand/transition comes with the next page.
     setStage("camera");
   };
 
@@ -211,9 +217,67 @@ const Upload = () => {
     setCaptured(canvas.toDataURL("image/jpeg"));
   };
 
+  const handleActionClick = () => {
+    if (!captured) {
+      handleTakePicture();
+      return;
+    }
+
+    if (source === "gallery") {
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      fileInputRef.current?.click();
+      return;
+    }
+
+    // Retake: clear still, keep live stream.
+    setCaptured(null);
+  };
+
+  const toDataUrl = async (src: string): Promise<string> => {
+    if (src.startsWith("data:")) return src;
+    const blob = await fetch(src).then((res) => res.blob());
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  };
+
+  const handleProceed = () => {
+    if (!captured || submitting) return;
+    setSubmitting(true);
+    setStage("preparing");
+
+    const minWait = new Promise<void>((resolve) => {
+      schedule(resolve, checkReducedMotion() ? 0 : TIMINGS.upload.loader);
+    });
+
+    toDataUrl(captured)
+      .then((image) => Promise.all([submitPhaseTwo(image), minWait]))
+      .then(([res]) => {
+        saveDemographics(res.data);
+        router.push("/analysis-hub");
+      })
+      .catch((err) => {
+        console.error(err);
+        setSubmitting(false);
+        setStage("camera");
+      });
+  };
+
   const selecting = stage === "select";
   const loading = stage === "loading";
   const camera = stage === "camera";
+  const preparing = stage === "preparing";
+  const ready = Boolean(captured);
+
+  const actionLabel = !ready
+    ? "Take Picture"
+    : source === "gallery"
+      ? "Use a Different Image"
+      : "Retake";
+  const actionIcon = !ready ? "camera" : source === "gallery" ? "gallery" : "retake";
 
   return (
     <main className="relative flex min-h-full flex-1 flex-col">
@@ -254,12 +318,24 @@ const Upload = () => {
         </div>
       )}
 
-      {(loading || camera) && (
+      {(loading || camera) && !ready && (
         <div
           className={`${styles.tipsSlot} ${camera ? styles.tipsSlotCamera : styles.tipsSlotLoading}`}
         >
-          <CameraTips variant={camera ? "light" : "dark"} visible={loadingTextVisible || camera} />
+          <CameraTips
+            variant={camera ? "light" : "dark"}
+            visible={loadingTextVisible || camera}
+          />
         </div>
+      )}
+
+      {camera && ready && (
+        <p
+          className={`${styles.greatShot} ${previewReady ? styles.greatShotVisible : ""}`}
+          aria-live="polite"
+        >
+          Great Shot!
+        </p>
       )}
 
       {camera && (
@@ -271,8 +347,13 @@ const Upload = () => {
             <video ref={videoRef} className={styles.previewVideo} autoPlay playsInline muted />
           ) : null}
 
-          {source === "camera" && (
-            <TakePictureButton visible={previewReady} onClick={handleTakePicture} />
+          {(source === "camera" || ready) && (
+            <TakePictureButton
+              visible={previewReady}
+              label={actionLabel}
+              icon={actionIcon}
+              onClick={handleActionClick}
+            />
           )}
         </div>
       )}
@@ -281,7 +362,7 @@ const Upload = () => {
         <ProgressionButton direction="left" label="Back" onClick={() => router.push("/introduction")} />
       )}
 
-      {camera && (
+      {camera && !ready && (
         <ProgressionButton
           direction="left"
           label="Back"
@@ -289,6 +370,35 @@ const Upload = () => {
           onClick={resetToSelect}
           className={`${styles.backLight} ${previewReady ? styles.backLightVisible : ""}`}
         />
+      )}
+
+      {camera && ready && (
+        <>
+          <ProgressionButton
+            direction="left"
+            label="Back"
+            onClick={resetToSelect}
+            className={`${styles.backLight} ${previewReady ? styles.backLightVisible : ""}`}
+          />
+          <ProgressionButton
+            direction="right"
+            label="Proceed"
+            onClick={handleProceed}
+            className={`${styles.backLight} ${previewReady ? styles.backLightVisible : ""}`}
+          />
+        </>
+      )}
+
+      {preparing && (
+        <div className={styles.preparing} role="status" aria-live="polite">
+          <div
+            className={styles.preparingCenter}
+            style={{ "--prepare-diamond-size": `${PREPARE_DIAMOND_SIZE}px` } as any}
+          >
+            <DiamondField squareSize={PREPARE_DIAMOND_SIZE} inline />
+            <p className={styles.preparingText}>Preparing Your Analysis ...</p>
+          </div>
+        </div>
       )}
     </main>
   );

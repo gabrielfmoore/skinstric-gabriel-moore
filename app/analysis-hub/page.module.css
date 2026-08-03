@@ -1,0 +1,57 @@
+.page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Same centering trick as SideHoverCTA — doesn't depend on html height % */
+.stage {
+  /* Bounding box of the largest rotated square = its diagonal */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: var(--outer-diagonal, 762px);
+  height: var(--outer-diagonal, 762px);
+  translate: -50% -50%;
+}
+
+.diamonds {
+  z-index: 0;
+}
+
+.cluster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 320px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cluster button {
+  border: 0;
+  background: #f3f3f3;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.cluster button span {
+  display: inline-block;
+  transform: rotate(-45deg);
+  font-family: var(--font-roobert);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.cluster button:hover {
+  background: #e1e1e2;
+}

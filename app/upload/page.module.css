@@ -91,6 +91,31 @@
   max-width: calc(100vw - 200px);
 }
 
+/* Same type as CameraTips heading; top-center over the capture. */
+.greatShot {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  z-index: 18;
+  margin: 0;
+  translate: -50% 0;
+  font-family: var(--font-roobert);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--white);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.greatShotVisible {
+  opacity: 1;
+}
+
 .preview {
   position: fixed;
   inset: 0;
@@ -124,7 +149,7 @@
 }
 
 .backLight {
-  color: var(--white);
+  color: var(--white) !important;
   opacity: 0;
   pointer-events: none;
   transition: opacity 400ms ease;
@@ -141,13 +166,47 @@
   transition: opacity 300ms ease;
 }
 
+.preparing {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+}
+
+.preparingCenter {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--prepare-diamond-size) * 1.2);
+  height: calc(var(--prepare-diamond-size) * 1.2);
+}
+
+.preparingText {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-roobert);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--black);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .half,
   .expandCamera .halfGallery,
   .loadingStatus,
   .tipsSlot,
   .backLight,
-  .hiddenUI {
+  .hiddenUI,
+  .greatShot {
     transition: none;
   }
 

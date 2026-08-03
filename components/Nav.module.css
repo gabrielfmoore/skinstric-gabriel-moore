@@ -5,7 +5,9 @@
   height: 64px;
   align-items: center;
   background: white;
-  transition: opacity 300ms ease, background-color 400ms ease;
+  transition:
+    opacity 300ms ease,
+    background-color 400ms ease;
 }
 
 .left {
@@ -57,4 +59,50 @@
   color: var(--black);
   pointer-events: none;
   transition: opacity 300ms ease;
+}
+
+.analysisHeader,
+.demographicsHeader {
+  position: fixed;
+  top: 86px;
+  left: 32px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.analysisTitle,
+.demographicsTitle {
+  margin: 0;
+  font-family: var(--font-roobert);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.analysisHint,
+.demographicsHint {
+  margin: 0;
+  font-family: var(--font-roobert);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.demographicsSubtitle {
+  font-family: var(--font-roobert);
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 64px;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
 }

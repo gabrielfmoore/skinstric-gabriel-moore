@@ -3,8 +3,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 61px;
+  min-width: 61px;
   height: 17px;
+  padding: 0 10px;
+  box-sizing: border-box;
   color: var(--black-muted);
   transition: color 200ms ease;
 }

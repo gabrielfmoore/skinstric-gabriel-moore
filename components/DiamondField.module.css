@@ -8,10 +8,10 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  color: var(--black);
+  color: var(--gray);
 }
 
-.inline {
+.field.inline {
   position: absolute;
   inset: 0;
 }
@@ -53,6 +53,10 @@
   transform-origin: 50% 50%;
   transform: rotate(45deg) scale(var(--scale, 1));
   animation: introSpin var(--rotate-duration, 24s) linear infinite;
+}
+
+.layerStatic {
+  animation: none;
 }
 
 @keyframes introSpin {

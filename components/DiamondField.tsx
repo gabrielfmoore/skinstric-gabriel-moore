@@ -15,6 +15,7 @@ interface DiamondFieldProps {
   inline?: boolean;
   className?: string;
   exitRight?: boolean;
+  spin?: boolean;
 }
 
 const DEFAULT_LAYERS: DiamondLayer[] = [
@@ -29,6 +30,7 @@ export const DiamondField = ({
   inline = false,
   className = "",
   exitRight = false,
+  spin = true,
 }: DiamondFieldProps) => {
   const fieldClasses = [
     styles.field,
@@ -50,7 +52,11 @@ export const DiamondField = ({
           };
 
           return (
-            <div key={index} className={styles.layer} style={layerStyle as any}>
+            <div
+              key={index}
+              className={`${styles.layer} ${spin ? "" : styles.layerStatic}`.trim()}
+              style={layerStyle as any}
+            >
               <DashedSquare className={styles.square} size={squareSize} />
             </div>
           );

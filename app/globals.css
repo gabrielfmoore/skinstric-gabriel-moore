@@ -34,6 +34,7 @@
   --background: #ffffff;
   --black: #1a1b1c;
   --black-muted: rgb(26 27 28 / 60%);
+  --gray: #a0a4ab;
   --white: #fcfcfc;
   --foreground: var(--black);
   --font-roobert: "Roobert TRIAL", system-ui, sans-serif;
