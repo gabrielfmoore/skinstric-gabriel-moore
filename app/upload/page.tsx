@@ -11,6 +11,8 @@ import { TakePictureButton } from "@/components/TakePictureButton";
 import { TIMINGS, checkReducedMotion } from "@/lib/animations";
 import { saveDemographics } from "@/lib/demographicsStorage";
 import { submitPhaseTwo } from "@/lib/skinstricApi";
+import { armProgressionEntrance } from "@/lib/progressionEntrance";
+import { useProgressionEntrance } from "@/hooks/useProgressionEntrance";
 import styles from "./page.module.css";
 
 type Stage = "select" | "loading" | "camera" | "preparing";
@@ -20,6 +22,8 @@ const PREPARE_DIAMOND_SIZE = 280;
 
 const Upload = () => {
   const router = useRouter();
+  const enter = useProgressionEntrance();
+  const [selectEnter, setSelectEnter] = useState(enter);
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -249,6 +253,7 @@ const Upload = () => {
       .then((image) => Promise.all([submitPhaseTwo(image), minWait]))
       .then(([res]) => {
         saveDemographics(res.data);
+        armProgressionEntrance();
         router.push("/analysis-hub");
       })
       .catch((err) => {
@@ -263,6 +268,10 @@ const Upload = () => {
   const camera = stage === "camera";
   const preparing = stage === "preparing";
   const ready = Boolean(captured);
+
+  useEffect(() => {
+    if (!selecting) setSelectEnter(false);
+  }, [selecting]);
 
   const actionLabel = !ready
     ? "Take Picture"
@@ -351,7 +360,12 @@ const Upload = () => {
       )}
 
       {selecting && (
-        <ProgressionButton direction="left" label="Back" onClick={() => router.push("/introduction")} />
+        <ProgressionButton
+          direction="left"
+          label="Back"
+          animateEntrance={selectEnter}
+          onClick={() => router.push("/introduction")}
+        />
       )}
 
       {camera && !ready && (

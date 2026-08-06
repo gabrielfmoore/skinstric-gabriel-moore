@@ -15,6 +15,7 @@ import {
 } from "@/lib/introductionStorage";
 import { submitPhaseOne } from "@/lib/skinstricApi";
 import { TIMINGS, checkReducedMotion } from "@/lib/animations";
+import { useProgressionEntrance } from "@/hooks/useProgressionEntrance";
 
 type Step = "name" | "location";
 
@@ -31,6 +32,7 @@ const STEPS = {
 
 const Introduction = () => {
   const router = useRouter();
+  const enter = useProgressionEntrance();
   const [step, setStep] = useState<Step>("name");
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
@@ -160,8 +162,14 @@ const Introduction = () => {
         </p>
       )}
 
-      <ProgressionButton direction="left" label="Back" onClick={handleBack} hidden={submitting || exiting} />
-      <ProgressionButton direction="right" label="Proceed" onClick={handleProceed} hidden={!valid || submitting || exiting} />
+      <ProgressionButton direction="left" label="Back" onClick={handleBack} animateEntrance={enter} />
+      <ProgressionButton
+        direction="right"
+        label="Proceed"
+        onClick={handleProceed}
+        animateEntrance={enter}
+        hidden={!valid || submitting || exiting}
+      />
     </main>
   );
 };

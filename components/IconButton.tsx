@@ -35,7 +35,13 @@ export const IconButton = ({
 
   if (href) {
     return (
-      <Link href={href} className={classNames} data-entrance={entranceKey} aria-label={hideLabel ? label : undefined}>
+      <Link
+        href={href}
+        onClick={onClick}
+        className={classNames}
+        data-entrance={entranceKey}
+        aria-label={hideLabel ? label : undefined}
+      >
         {content}
       </Link>
     );

@@ -8,6 +8,7 @@ import { IconButton } from "@/components/IconButton";
 import { LoadingDiamondField } from "@/components/LoadingDiamondField";
 import { SideHoverCTA } from "@/components/SideHoverCTA";
 import { homeLoaded, markHomeLoaded } from "@/lib/homeLoading";
+import { armProgressionEntrance } from "@/lib/progressionEntrance";
 import styles from "./page.module.css";
 
 const Home = () => {
@@ -54,7 +55,12 @@ const Home = () => {
 
           <div className={styles.compact} data-entrance="hero-compact">
             <p className={styles.subtext}>{TAGLINE_COPY}</p>
-            <IconButton direction="right" label="Enter Experience" href="/introduction" />
+            <IconButton
+              direction="right"
+              label="Enter Experience"
+              href="/introduction"
+              onClick={() => armProgressionEntrance()}
+            />
           </div>
         </div>
 
@@ -70,6 +76,7 @@ const Home = () => {
           side="right"
           label="Take Test"
           href="/introduction"
+          armEntrance
           isOffScreen={hoveredSide === "left"}
           onHoverStart={() => setHoveredSide("right")}
           onHoverEnd={() => setHoveredSide(null)}

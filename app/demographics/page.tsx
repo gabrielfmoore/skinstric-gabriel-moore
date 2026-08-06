@@ -11,6 +11,7 @@ import {
   type SelectedDemographics,
 } from "@/lib/demographicsStorage";
 import type { PhaseTwoData } from "@/lib/skinstricApi";
+import { useProgressionEntrance } from "@/hooks/useProgressionEntrance";
 import styles from "./page.module.css";
 
 const CATEGORIES: { id: DemographicCategory; label: string }[] = [
@@ -24,6 +25,7 @@ const formatLabel = (label: string) =>
 
 const DemographicsPage = () => {
   const router = useRouter();
+  const enter = useProgressionEntrance();
   const [data, setData] = useState<PhaseTwoData | null>(null);
   const [selected, setSelected] = useState<SelectedDemographics | null>(null);
   const [category, setCategory] = useState<DemographicCategory>("race");
@@ -144,6 +146,7 @@ const DemographicsPage = () => {
       <ProgressionButton
         direction="left"
         label="Back"
+        animateEntrance={enter}
         onClick={() => router.push("/analysis-hub")}
       />
     </main>

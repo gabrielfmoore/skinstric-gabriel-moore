@@ -30,7 +30,7 @@ export const ProgressionButton = ({
       onClick={onClick}
       hideLabel={hideLabel}
       entranceKey={animateEntrance ? `progression-${direction}` : undefined}
-      className={`${styles.progression} ${styles[direction]} ${hidden ? styles.hidden : ""} ${className}`.trim()}
+      className={`${styles.progression} ${styles[direction]} ${animateEntrance ? styles.enter : ""} ${hidden ? styles.hidden : ""} ${className}`.trim()}
     />
   );
 };

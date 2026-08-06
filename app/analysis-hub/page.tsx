@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { DiamondField } from "@/components/DiamondField";
 import { ProgressionButton } from "@/components/ProgressionButton";
+import { useProgressionEntrance } from "@/hooks/useProgressionEntrance";
 import styles from "./page.module.css";
 
 const OUTER_DIAGONAL = 762;
@@ -26,6 +27,7 @@ const OPTIONS = [
 
 const AnalysisHubPage = () => {
   const router = useRouter();
+  const enter = useProgressionEntrance();
 
   return (
     <main className={styles.page}>
@@ -65,9 +67,15 @@ const AnalysisHubPage = () => {
       <ProgressionButton
         direction="left"
         label="Back"
+        animateEntrance={enter}
         onClick={() => router.push("/upload")}
       />
-      <ProgressionButton direction="right" label="Get Summary" onClick={() => {}} />
+      <ProgressionButton
+        direction="right"
+        label="Get Summary"
+        animateEntrance={enter}
+        onClick={() => {}}
+      />
     </main>
   );
 };

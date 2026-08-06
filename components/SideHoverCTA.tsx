@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { DashedSquare } from "@/components/DashedSquare";
 import { IconButton } from "@/components/IconButton";
+import { armProgressionEntrance } from "@/lib/progressionEntrance";
 import styles from "./SideHoverCTA.module.css";
 
 interface SideHoverCTAProps {
@@ -12,6 +13,7 @@ interface SideHoverCTAProps {
   isOffScreen?: boolean;
   onHoverStart?: () => void;
   onHoverEnd?: () => void;
+  armEntrance?: boolean;
 }
 
 export const SideHoverCTA = ({
@@ -21,6 +23,7 @@ export const SideHoverCTA = ({
   isOffScreen = false,
   onHoverStart,
   onHoverEnd,
+  armEntrance = false,
 }: SideHoverCTAProps) => {
   return (
     <Link
@@ -29,6 +32,7 @@ export const SideHoverCTA = ({
       className={`${styles.sideCta} ${styles[side]} ${isOffScreen ? styles.offScreen : ""}`}
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
+      onClick={armEntrance ? () => armProgressionEntrance() : undefined}
     >
       <div className={styles.chevronField} data-entrance={`chevron-${side}`} aria-hidden="true">
         <div className={`${styles.chevronLayer} ${styles.chevronOuter}`}>
