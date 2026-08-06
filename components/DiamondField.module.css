@@ -76,10 +76,10 @@
 @media (prefers-reduced-motion: reduce) {
   .fieldExitRight {
     animation: none;
-    transform: none;
   }
 
   .layer {
+    animation: none;
     transition: none;
   }
 }

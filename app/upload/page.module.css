@@ -249,8 +249,4 @@
   .expandCamera .halfCamera {
     flex-basis: 100%;
   }
-
-  .tipsSlotLoading {
-    translate: -50% 0;
-  }
 }

@@ -107,6 +107,16 @@
   display: inline-flex;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .sideCta,
+  .offScreen.left,
+  .offScreen.right,
+  .chevronMiddle,
+  .chevronOuter {
+    transition: none;
+  }
+}
+
 @media (width <= 1200px) {
   .sideCta {
     display: none;

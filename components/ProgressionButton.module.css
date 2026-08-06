@@ -42,5 +42,7 @@
 @media (prefers-reduced-motion: reduce) {
   .enter {
     animation: none;
+    opacity: 1;
+    translate: 0 0;
   }
 }

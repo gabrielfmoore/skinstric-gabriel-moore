@@ -63,6 +63,7 @@ body[data-intro="ready"] [data-exiting="intro-field"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Only reset animation offsets — these elements don't use translate for layout */
   body[data-intro="ready"] [data-entrance="intro-subheading"],
   body[data-intro="ready"] [data-entrance="intro-hint"],
   body[data-intro="ready"] [data-entrance="intro-field"],
@@ -73,6 +74,9 @@ body[data-intro="ready"] [data-exiting="intro-field"] {
     animation: none;
     opacity: 1;
     clip-path: none;
+  }
+
+  body[data-intro="ready"] [data-entrance="intro-subheading"] {
     translate: 0 0;
   }
 }

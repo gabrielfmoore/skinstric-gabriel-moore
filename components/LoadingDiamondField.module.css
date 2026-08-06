@@ -76,3 +76,10 @@
     transform: scaleY(0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    animation: none;
+    transform: scaleY(0);
+  }
+}

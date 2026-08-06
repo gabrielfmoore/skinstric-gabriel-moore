@@ -97,4 +97,9 @@
   .outer {
     transition: none;
   }
+
+  .button:hover .outer,
+  .button:focus-visible .outer {
+    transform: none;
+  }
 }

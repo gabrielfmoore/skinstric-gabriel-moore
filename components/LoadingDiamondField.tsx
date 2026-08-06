@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { DashedSquare } from "@/components/DashedSquare";
-import { TIMINGS } from "@/lib/animations";
+import { TIMINGS, checkReducedMotion } from "@/lib/animations";
 import styles from "./LoadingDiamondField.module.css";
 
 interface LoadingDiamondFieldProps {
@@ -18,6 +18,11 @@ const LAYERS = [
 export const LoadingDiamondField = ({ onComplete }: LoadingDiamondFieldProps) => {
   useEffect(() => {
     if (!onComplete) return;
+
+    if (checkReducedMotion()) {
+      onComplete();
+      return;
+    }
 
     const timeout = setTimeout(onComplete, TIMINGS.home.loader);
     return () => clearTimeout(timeout);

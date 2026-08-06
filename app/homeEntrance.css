@@ -73,14 +73,6 @@ body[data-home="loading"] [data-entrance="nav-enter-code"] {
   opacity: 0;
 }
 
-[data-entrance="cta-left"] {
-  translate: 30px 0;
-}
-
-[data-entrance="cta-right"] {
-  translate: -30px 0;
-}
-
 body[data-home="ready"]:not([data-home="return"]) [data-entrance="logo"] {
   display: inline-block;
   animation: logoRevealFromCenter 600ms ease both;
@@ -123,18 +115,15 @@ body[data-home="return"] [data-entrance="nav-enter-code"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Never blanket-reset translate — chevron fields use it for layout */
   body[data-home="ready"] [data-entrance] {
     animation: none;
     opacity: 1;
     clip-path: none;
-    translate: unset;
   }
 
   body[data-home="ready"] [data-entrance="headline-line1"],
-  body[data-home="ready"] [data-entrance="headline-line2"] {
-    translate: 0 0;
-  }
-
+  body[data-home="ready"] [data-entrance="headline-line2"],
   body[data-home="ready"] [data-entrance="cta-left"],
   body[data-home="ready"] [data-entrance="cta-right"] {
     translate: 0 0;

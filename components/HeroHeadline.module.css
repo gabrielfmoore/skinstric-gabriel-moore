@@ -59,6 +59,14 @@
   display: block;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .word.atLeft,
+  .word.atRight {
+    transition: none;
+  }
+}
+
 @media (width <= 1200px) {
   .headline {
     display: flex;

@@ -106,3 +106,31 @@
   border-left: 0;
   border-right: calc(var(--icon-button-icon-size) / 4) solid currentColor;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .iconButton .label {
+    transition: none;
+  }
+
+  .right:hover .label,
+  .right:focus-visible .label,
+  :global([data-side-cta]:hover) .right .label,
+  :global([data-side-cta]:focus-visible) .right .label,
+  .left:hover .label,
+  .left:focus-visible .label,
+  :global([data-side-cta]:hover) .left .label,
+  :global([data-side-cta]:focus-visible) .left .label {
+    translate: none;
+  }
+
+  .iconButton:hover .diamondIcon::before,
+  .iconButton:focus-visible .diamondIcon::before,
+  :global([data-side-cta]:hover) .iconButton .diamondIcon::before,
+  :global([data-side-cta]:focus-visible) .iconButton .diamondIcon::before,
+  .iconButton:hover .diamondIcon::after,
+  .iconButton:focus-visible .diamondIcon::after,
+  :global([data-side-cta]:hover) .iconButton .diamondIcon::after,
+  :global([data-side-cta]:focus-visible) .iconButton .diamondIcon::after {
+    transform: none;
+  }
+}
