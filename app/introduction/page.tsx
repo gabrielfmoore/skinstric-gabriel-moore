@@ -73,13 +73,15 @@ const Introduction = () => {
 
     const duration = withDiamonds ? TIMINGS.intro.homeExit : TIMINGS.intro.fieldExit;
 
-    setTimeout(() => {
-      action();
-      if (!withDiamonds) {
-        setExiting(false);
-        setDiamondsExiting(false);
-      }
-    }, duration);
+    setTimeout(action, duration);
+  };
+
+  // Reset exit flags after in-page step changes so the next field can enter.
+  // Keep them set when navigating away so text stays clipped until unmount.
+  const finishStepExit = (next: () => void) => {
+    next();
+    setExiting(false);
+    setDiamondsExiting(false);
   };
 
   const handleBack = () => {
@@ -98,7 +100,7 @@ const Introduction = () => {
       return;
     }
 
-    animateExit(() => setStep("name"));
+    animateExit(() => finishStepExit(() => setStep("name")));
   };
 
   const handleProceed = () => {
@@ -109,10 +111,12 @@ const Introduction = () => {
     if (step === "name") {
       if (!valid) return;
 
-      animateExit(() => {
-        saveName(name);
-        setStep("location");
-      });
+      animateExit(() =>
+        finishStepExit(() => {
+          saveName(name);
+          setStep("location");
+        }),
+      );
       return;
     }
 

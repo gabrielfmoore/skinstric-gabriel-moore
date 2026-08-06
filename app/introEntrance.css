@@ -47,6 +47,12 @@ body[data-intro="ready"] [data-entrance="intro-field"] {
   animation: logoRevealFromCenter 1500ms ease 200ms both;
 }
 
+/* Keep clipped even if data-intro is cleared during unmount (avoids text flash). */
+[data-exiting="intro-hint"],
+[data-exiting="intro-field"] {
+  clip-path: inset(0 50% 0 50%);
+}
+
 body[data-intro="ready"] [data-exiting="intro-hint"] {
   display: inline-block;
   animation: logoHideToCenter 500ms ease 50ms both;
@@ -62,7 +68,9 @@ body[data-intro="ready"] [data-exiting="intro-field"] {
   body[data-intro="ready"] [data-entrance="intro-hint"],
   body[data-intro="ready"] [data-entrance="intro-field"],
   body[data-intro="ready"] [data-exiting="intro-hint"],
-  body[data-intro="ready"] [data-exiting="intro-field"] {
+  body[data-intro="ready"] [data-exiting="intro-field"],
+  [data-exiting="intro-hint"],
+  [data-exiting="intro-field"] {
     animation: none;
     opacity: 1;
     clip-path: none;
