@@ -20,3 +20,9 @@
     max-width: none;
   }
 }
+
+@media (width <= 1200px) {
+  .tagline {
+    display: none;
+  }
+}

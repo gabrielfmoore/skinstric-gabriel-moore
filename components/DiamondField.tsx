@@ -16,6 +16,7 @@ interface DiamondFieldProps {
   className?: string;
   exitRight?: boolean;
   spin?: boolean;
+  dark?: boolean;
 }
 
 const DEFAULT_LAYERS: DiamondLayer[] = [
@@ -31,11 +32,13 @@ export const DiamondField = ({
   className = "",
   exitRight = false,
   spin = true,
+  dark = false,
 }: DiamondFieldProps) => {
   const fieldClasses = [
     styles.field,
     inline && styles.inline,
     exitRight && styles.fieldExitRight,
+    dark && styles.dark,
     className,
   ]
     .filter(Boolean)
@@ -47,6 +50,7 @@ export const DiamondField = ({
         {layers.map((layer, index) => {
           const layerStyle = {
             "--scale": layer.scale,
+            "--layer-boost": `var(--diamond-layer-scale-${index}, 1)`,
             "--rotate-duration": layer.rotateDuration,
             opacity: layer.opacity ?? 1,
           };

@@ -4,9 +4,7 @@
   min-height: 0;
 }
 
-/* Same centering trick as SideHoverCTA — doesn't depend on html height % */
 .stage {
-  /* Bounding box of the largest rotated square = its diagonal */
   position: fixed;
   top: 50%;
   left: 50%;
@@ -20,6 +18,13 @@
   z-index: 0;
 }
 
+.stage:has(.cluster button:hover) .diamonds,
+.stage:has(.cluster button:focus-visible) .diamonds {
+  --diamond-layer-scale-0: 1.06;
+  --diamond-layer-scale-1: 1.04;
+  --diamond-layer-scale-2: 1.02;
+}
+
 .cluster {
   position: absolute;
   top: 50%;
@@ -27,7 +32,7 @@
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 8px;
   width: 320px;
   aspect-ratio: 1;
   transform: translate(-50%, -50%) rotate(45deg);
@@ -36,9 +41,14 @@
 .cluster button {
   border: 0;
   background: #f3f3f3;
-  cursor: pointer;
+  cursor: not-allowed;
   font: inherit;
   color: inherit;
+  transition: translate 400ms ease, background-color 200ms ease;
+}
+
+.cluster button[data-enabled] {
+  cursor: pointer;
 }
 
 .cluster button span {
@@ -52,6 +62,58 @@
   text-transform: uppercase;
 }
 
-.cluster button:hover {
+.cluster button:hover,
+.cluster button:focus-visible {
   background: #e1e1e2;
+  translate: 0 -2.828px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cluster button {
+    transition: background-color 200ms ease;
+  }
+
+  .cluster button:hover,
+  .cluster button:focus-visible {
+    translate: none;
+  }
+
+  .stage:has(.cluster button:hover) .diamonds,
+  .stage:has(.cluster button:focus-visible) .diamonds {
+    --diamond-layer-scale-0: 1;
+    --diamond-layer-scale-1: 1;
+    --diamond-layer-scale-2: 1;
+  }
+}
+
+@media (width <= 770px) {
+  .stage {
+    --diamond-scale: 0.85;
+    width: calc(var(--outer-diagonal, 762px) * 0.85);
+    height: calc(var(--outer-diagonal, 762px) * 0.85);
+  }
+
+  .cluster {
+    width: calc(320px * 0.85);
+    gap: calc(8px * 0.85);
+  }
+
+  .cluster button span {
+    font-size: 14px;
+  }
+}
+
+@media (width <= 550px) {
+  .diamonds {
+    display: none;
+  }
+
+  .cluster {
+    width: calc(320px * 0.85 * 0.85);
+    gap: calc(8px * 0.85 * 0.85);
+  }
+
+  .cluster button span {
+    font-size: 12px;
+  }
 }

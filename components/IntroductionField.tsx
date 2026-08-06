@@ -10,8 +10,10 @@ interface IntroductionFieldProps {
   placeholder: string;
   value: string;
   onChange: (value: string) => void;
+  onSubmit?: () => void;
   animateEntrance?: boolean;
   isExiting?: boolean;
+  autoFocus?: boolean;
 }
 
 export const IntroductionField = ({
@@ -20,8 +22,10 @@ export const IntroductionField = ({
   placeholder,
   value,
   onChange,
+  onSubmit,
   animateEntrance = false,
   isExiting = false,
+  autoFocus = false,
 }: IntroductionFieldProps) => {
   const [focused, setFocused] = useState(false);
   
@@ -63,8 +67,15 @@ export const IntroductionField = ({
               onChange={(e) => onChange(e.target.value)}
               onFocus={() => setFocused(true)}
               onBlur={() => setFocused(false)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  onSubmit?.();
+                }
+              }}
               placeholder={focused ? "" : placeholder}
               autoComplete="off"
+              autoFocus={autoFocus}
             />
             <span className={styles.underline} aria-hidden="true" />
           </span>

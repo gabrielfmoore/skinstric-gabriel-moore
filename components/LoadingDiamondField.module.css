@@ -13,6 +13,12 @@
   color: var(--black);
 }
 
+@media (width <= 770px) {
+  .field {
+    --square-size: calc(376px * 5 / 7);
+  }
+}
+
 .stage {
   position: relative;
   width: var(--bbox);

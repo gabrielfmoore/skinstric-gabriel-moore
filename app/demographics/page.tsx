@@ -87,8 +87,6 @@ const DemographicsPage = () => {
           >
             <svg
               className={styles.gaugeSvg}
-              width={gaugeSize}
-              height={gaugeSize}
               viewBox={`0 0 ${gaugeSize} ${gaugeSize}`}
               aria-hidden="true"
             >

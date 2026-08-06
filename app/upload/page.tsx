@@ -16,7 +16,6 @@ import styles from "./page.module.css";
 type Stage = "select" | "loading" | "camera" | "preparing";
 type Source = "camera" | "gallery";
 
-// Match shutter/gallery diamond field on the select screen.
 const PREPARE_DIAMOND_SIZE = 280;
 
 const Upload = () => {
@@ -77,11 +76,7 @@ const Upload = () => {
   };
 
   useLayoutEffect(() => {
-    if (stage === "select") {
-      delete document.body.dataset.upload;
-    } else {
-      document.body.dataset.upload = stage;
-    }
+    document.body.dataset.upload = stage;
 
     return () => {
       delete document.body.dataset.upload;
@@ -102,7 +97,6 @@ const Upload = () => {
       return;
     }
 
-    // Next frame so fade-in CSS sees opacity 0 → 1.
     let cancelled = false;
     const id = window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
@@ -209,7 +203,6 @@ const Upload = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Mirror to match selfie preview.
     ctx.translate(canvas.width, 0);
     ctx.scale(-1, 1);
     ctx.drawImage(video, 0, 0);
@@ -229,7 +222,6 @@ const Upload = () => {
       return;
     }
 
-    // Retake: clear still, keep live stream.
     setCaptured(null);
   };
 

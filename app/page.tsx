@@ -1,11 +1,14 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useState } from "react";
+import { DiamondField } from "@/components/DiamondField";
 import { HeroHeadline } from "@/components/HeroHeadline";
-import { HomeTagline } from "@/components/HomeTagline";
+import { HomeTagline, TAGLINE_COPY } from "@/components/HomeTagline";
+import { IconButton } from "@/components/IconButton";
 import { LoadingDiamondField } from "@/components/LoadingDiamondField";
 import { SideHoverCTA } from "@/components/SideHoverCTA";
 import { homeLoaded, markHomeLoaded } from "@/lib/homeLoading";
+import styles from "./page.module.css";
 
 const Home = () => {
   const [ready, setReady] = useState(false);
@@ -42,7 +45,19 @@ const Home = () => {
       {showLoader && <LoadingDiamondField onComplete={handleLoadComplete} />}
 
       <main className={ready ? "relative flex flex-1 flex-col" : "hidden"} aria-hidden={!ready}>
-        <HeroHeadline hoveredSide={hoveredSide} />
+        <div className={styles.diamonds}>
+          <DiamondField dark />
+        </div>
+
+        <div className={styles.hero}>
+          <HeroHeadline hoveredSide={hoveredSide} />
+
+          <div className={styles.compact} data-entrance="hero-compact">
+            <p className={styles.subtext}>{TAGLINE_COPY}</p>
+            <IconButton direction="right" label="Enter Experience" href="/introduction" />
+          </div>
+        </div>
+
         <SideHoverCTA
           side="left"
           label="Discover A.I."

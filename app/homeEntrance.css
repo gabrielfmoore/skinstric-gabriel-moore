@@ -1,5 +1,3 @@
-/* Home page entrance animations — triggered via body[data-home-ready] */
-
 @keyframes logoRevealFromCenter {
   from {
     clip-path: inset(0 50% 0 50%);
@@ -65,7 +63,8 @@ body[data-home="loading"] [data-entrance="logo"] {
 [data-entrance="chevron-left"],
 [data-entrance="chevron-right"],
 [data-entrance="cta-left"],
-[data-entrance="cta-right"] {
+[data-entrance="cta-right"],
+[data-entrance="hero-compact"] {
   opacity: 0;
 }
 
@@ -95,6 +94,10 @@ body[data-home="ready"] [data-entrance="headline-line2"] {
 body[data-home="ready"] [data-entrance="chevron-left"],
 body[data-home="ready"] [data-entrance="chevron-right"] {
   animation: chevronFadeIn 700ms ease 150ms both;
+}
+
+body[data-home="ready"] [data-entrance="hero-compact"] {
+  animation: chevronFadeIn 700ms ease 250ms both;
 }
 
 body[data-home="ready"] [data-entrance="cta-left"] {

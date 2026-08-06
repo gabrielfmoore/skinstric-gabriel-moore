@@ -51,6 +51,7 @@ const AnalysisHubPage = () => {
             <button
               key={id}
               type="button"
+              data-enabled={href ? "" : undefined}
               onClick={() => {
                 if (href) router.push(href);
               }}

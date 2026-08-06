@@ -8,7 +8,6 @@ interface DashedSquareProps {
 const VIEWBOX_SIZE = 602;
 const DEFAULT_STROKE = 2;
 
-/** Halfway between scaled stroke and a fixed 2px stroke for smaller squares. */
 const getStrokeWidth = (size: number): number => {
   if (size >= 376) {
     return DEFAULT_STROKE;

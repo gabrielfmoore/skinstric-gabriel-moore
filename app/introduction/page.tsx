@@ -144,8 +144,10 @@ const Introduction = () => {
         placeholder={placeholder}
         value={value}
         onChange={step === "name" ? setName : setLocation}
+        onSubmit={handleProceed}
         animateEntrance
         isExiting={exiting}
+        autoFocus={step === "location"}
       />
 
       {error && (

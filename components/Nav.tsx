@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { HomeNavLink } from "@/components/HomeNavLink";
 import { LocationNavLink } from "@/components/LocationNavLink";
@@ -11,6 +12,13 @@ export const Nav = () => {
   const analysisHub = pathname === "/analysis-hub";
   const analysis = analysisHub || pathname === "/demographics";
   const demographics = pathname === "/demographics";
+
+  const wasShowing = useRef(false);
+  const revealSubheading = start && !wasShowing.current;
+
+  useLayoutEffect(() => {
+    wasShowing.current = start;
+  }, [start]);
 
   return (
     <>
@@ -28,9 +36,14 @@ export const Nav = () => {
           </button>
         )}
       </nav>
+      <div className={styles.navSpacer} aria-hidden="true" />
 
       {start && (
-        <p className={styles.subheading} data-entrance="intro-subheading">
+        <p
+          className={styles.subheading}
+          data-entrance="intro-subheading"
+          data-reveal={revealSubheading ? "" : undefined}
+        >
           To start analysis
         </p>
       )}

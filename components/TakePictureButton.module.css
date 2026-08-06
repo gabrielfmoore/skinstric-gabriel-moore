@@ -35,7 +35,6 @@
   white-space: nowrap;
 }
 
-/* 62px outer ring — transparent center so the photo shows through the gap */
 .outer {
   position: relative;
   display: inline-flex;
@@ -86,7 +85,6 @@
   object-fit: contain;
 }
 
-/* Raster gallery asset is light-on-dark; invert to match accent on white. */
 .iconImgInvert {
   filter: invert(1);
 }

@@ -1,5 +1,3 @@
-/* Introduction page entrance animations */
-
 @keyframes introSubheadingFadeUp {
   from {
     opacity: 0;
@@ -26,12 +24,16 @@
   opacity: 0;
 }
 
+[data-entrance="intro-subheading"]:not([data-reveal]) {
+  opacity: 1;
+}
+
 [data-entrance="intro-hint"],
 [data-entrance="intro-field"] {
   clip-path: inset(0 50% 0 50%);
 }
 
-body[data-intro="ready"] [data-entrance="intro-subheading"] {
+body[data-intro="ready"] [data-entrance="intro-subheading"][data-reveal] {
   animation: introSubheadingFadeUp 1s ease both;
 }
 

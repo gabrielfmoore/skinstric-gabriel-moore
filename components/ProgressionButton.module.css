@@ -16,3 +16,9 @@
   opacity: 0 !important;
   pointer-events: none;
 }
+
+@media (width <= 550px) {
+  .progression {
+    --icon-button-label-size: 12px;
+  }
+}

@@ -23,7 +23,6 @@
   pointer-events: auto;
 }
 
-/* Shutter: left expands to 100%, gallery collapses off right */
 .expandCamera .halfCamera {
   flex-basis: 100%;
 }
@@ -62,7 +61,6 @@
   opacity: 1;
 }
 
-/* Persists across loading → camera; translates + recolors instead of remounting */
 .tipsSlot {
   position: fixed;
   left: 50%;
@@ -77,11 +75,6 @@
     max-width 500ms linear;
 }
 
-/*
-  Loading: sit just under the diamond field.
-  Center ≈ 50vh + 32px (below 64px nav). Outer diamond radius ≈ 280 * √2/2 * 1.2 ≈ 237px.
-  Final resting top ≈ 100vh - 40px - ~56px. Delta shifts tips up under the field.
-*/
 .tipsSlotLoading {
   translate: -50% calc(-50vh + 385px);
 }
@@ -91,7 +84,6 @@
   max-width: calc(100vw - 200px);
 }
 
-/* Same type as CameraTips heading; top-center over the capture. */
 .greatShot {
   position: fixed;
   top: 20%;
@@ -197,6 +189,50 @@
   text-transform: uppercase;
   color: var(--black);
   white-space: nowrap;
+}
+
+@media (width <= 860px) {
+  .split {
+    inset: 0;
+    flex-direction: column;
+    max-height: 100dvh;
+    padding: 100px 0;
+  }
+
+  .half {
+    --phase-scale: 0.75;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (width <= 770px) {
+  :global(body[data-upload="camera"]) .backLight {
+    top: 72px;
+    bottom: auto;
+  }
+
+  .tipsSlot {
+    width: 100%;
+    max-width: none;
+    padding: 0 10px;
+  }
+
+  .tipsSlotCamera {
+    max-width: none;
+  }
+}
+
+@media (width <= 550px) {
+  .half {
+    --phase-scale: 0.525;
+  }
+}
+
+@media (width <= 860px) and (height <= 620px) {
+  .half {
+    --phase-scale: 0.5;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

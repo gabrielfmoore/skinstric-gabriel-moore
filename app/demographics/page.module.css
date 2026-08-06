@@ -1,19 +1,23 @@
 .page {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  height: calc(100vh - 64px);
-  padding: 240px 32px 100px 32px;
+  min-height: 0;
+  padding: 32px 32px 100px;
 }
 
 .demographicsWrapper {
   display: flex;
+  flex: 1;
+  align-items: stretch;
   gap: 16px;
-  height: 100%;
+  min-height: 0;
 }
 
 .demographics {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   gap: 6px;
 }
 
@@ -64,15 +68,12 @@
   text-transform: uppercase;
 }
 
-.demographic,
-.probabilities {
-  height: 100%;
-}
-
 .demographic {
   position: relative;
-  width: 100%;
-  flex-shrink: 1;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   padding: 20px 15px;
 }
 
@@ -96,6 +97,8 @@
 .gaugeSvg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
 }
 
@@ -138,8 +141,10 @@
 .probabilities {
   display: flex;
   flex-direction: column;
-  width: 448px;
+  width: 25vw;
+  min-width: 260px;
   flex-shrink: 0;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -167,6 +172,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  box-sizing: border-box;
   padding: 14px 16px;
   border: none;
   background: transparent;
@@ -196,6 +202,7 @@
 }
 
 .diamond {
+  position: relative;
   display: block;
   width: 8px;
   height: 8px;
@@ -205,6 +212,86 @@
   box-sizing: border-box;
 }
 
+.probabilitySelected .diamond::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--white);
+  translate: -50% -50%;
+}
+
 .probabilityValue {
   flex-shrink: 0;
+}
+
+@media (width <= 1200px) {
+  .gauge {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@media (width <= 770px) {
+  .demographicTitle {
+    display: none;
+  }
+}
+
+@media (width <= 900px) {
+  .page {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    padding: 8px 16px 100px;
+  }
+
+  .demographicsWrapper {
+    flex: none;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .demographics {
+    width: 100%;
+  }
+
+  .demographicType {
+    width: 100%;
+    height: 76px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .demographic {
+    display: flex;
+    width: 100%;
+    flex: none;
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 16px;
+  }
+
+  .gauge {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+    margin-top: 24px;
+  }
+
+  .probabilities {
+    width: 100%;
+    height: auto;
+    padding: 16px 0 0;
+  }
+
+  .probabilitiesHeader {
+    padding: 0 16px 12px;
+  }
 }

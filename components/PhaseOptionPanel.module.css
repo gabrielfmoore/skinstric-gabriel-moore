@@ -16,7 +16,8 @@
 }
 
 .center {
-  --phase-annotation-line-length: calc(var(--phase-diamond-size) / 2);
+  --diamond-scale: var(--phase-scale, 1);
+  --phase-annotation-line-length: calc(var(--phase-diamond-size) * var(--phase-scale, 1) / 2);
   --phase-icon-frame-size: 112px;
   --phase-icon-backdrop-size: 100px;
   --phase-icon-shutter-size: 90px;
@@ -24,8 +25,8 @@
   --phase-icon-gallery-size: calc(var(--phase-icon-backdrop-size) - 2 * var(--phase-icon-gallery-border));
 
   position: relative;
-  width: calc(var(--phase-diamond-size) * 1.2);
-  height: calc(var(--phase-diamond-size) * 1.2);
+  width: calc(var(--phase-diamond-size) * 1.2 * var(--phase-scale, 1));
+  height: calc(var(--phase-diamond-size) * 1.2 * var(--phase-scale, 1));
   flex-shrink: 0;
   opacity: 0;
   animation: fadeIn 2s ease forwards;
@@ -212,6 +213,48 @@ button.iconWrap:not(:disabled):focus-visible .iconFrame {
   right: 8px;
   left: auto;
   text-align: right;
+}
+
+@media (width <= 550px) {
+  .center {
+    --phase-icon-frame-size: 84px;
+    --phase-icon-backdrop-size: calc(80px * 100 / 112);
+    --phase-icon-shutter-size: calc(75px * 100 / 112);
+  }
+
+  .annotationLine,
+  .annotationDot {
+    display: none;
+  }
+
+  .annotation {
+    top: calc(50% + var(--phase-icon-frame-size) / 2 + 12px);
+    width: max-content;
+    translate: -50% 0;
+  }
+
+  .panel[data-icon="shutter"] .annotationArm,
+  .panel[data-icon="gallery"] .annotationArm {
+    position: static;
+    transform: none;
+  }
+
+  .panel[data-icon="shutter"] .annotationLabel,
+  .panel[data-icon="gallery"] .annotationLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+
+  .panel[data-icon="shutter"] .annotationText,
+  .panel[data-icon="gallery"] .annotationText {
+    position: static;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

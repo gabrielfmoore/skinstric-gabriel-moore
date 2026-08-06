@@ -1,6 +1,18 @@
 .link {
+  font-family: var(--font-roobert);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: var(--black);
   transition: color 200ms ease;
+}
+
+@media (width <= 770px) {
+  .link {
+    font-size: 14px;
+  }
 }
 
 :global(body[data-upload="camera"]) .link {

@@ -66,3 +66,23 @@
     opacity: 1;
   }
 }
+
+@media (width <= 770px) {
+  .tips {
+    font-size: 12px;
+  }
+
+  .list {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .item {
+    align-items: flex-start;
+    white-space: normal;
+  }
+
+  .diamond {
+    margin-top: 8px;
+  }
+}

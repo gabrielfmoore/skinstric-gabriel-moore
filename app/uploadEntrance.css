@@ -1,4 +1,6 @@
-/* Upload page camera flow — driven by body[data-upload] */
+body[data-upload="select"] [data-entrance="intro-subheading"][data-reveal] {
+  animation: introSubheadingFadeUp 1s ease both;
+}
 
 body[data-upload="loading"] nav,
 body[data-upload="loading"] [data-entrance="intro-subheading"] {
@@ -19,6 +21,12 @@ body[data-upload="camera"] [data-entrance="intro-subheading"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body[data-upload="select"] [data-entrance="intro-subheading"][data-reveal] {
+    animation: none;
+    opacity: 1;
+    translate: 0 0;
+  }
+
   body[data-upload="loading"] nav,
   body[data-upload="loading"] [data-entrance="intro-subheading"] {
     transition: none;
